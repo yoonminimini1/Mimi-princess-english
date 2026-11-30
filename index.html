@@ -400,16 +400,48 @@
   @keyframes blink{0%,100%{opacity:.3; transform:translateY(0)} 50%{opacity:1; transform:translateY(-3px)}}
 
   @media (max-aspect-ratio: 1/1){
-    .princess-holder{height:min(34vh,300px); min-height:200px}
+    .princess-holder{height:min(36vh,330px); min-height:180px}
     .bubble .en{font-size:21px}
   }
-  @media (max-width:420px){
-    .wrap{padding-left:10px; padding-right:10px}
-    .brand{font-size:17px}
-    .brand small{font-size:11px}
-    .mic{width:118px;height:118px;font-size:46px}
-    .bubble .en{font-size:19px}
-    .stage-foot{font-size:12px}
+  @media (max-width:560px){
+    .wrap{padding:10px 10px 22px; padding-bottom:max(22px, env(safe-area-inset-bottom))}
+    header.top{margin:2px 0 8px; gap:8px}
+    .brand{font-size:16.5px}
+    .brand .crown{font-size:22px}
+    .brand small{font-size:9px; letter-spacing:.05em}
+    .star-badge{padding:6px 12px 6px 9px; font-size:14.5px}
+    .star-badge .n{font-size:16px}
+    .gear{width:38px;height:38px;font-size:17px}
+    .modeswitch{margin-bottom:10px; padding:4px}
+    .modeswitch button{font-size:14px; padding:9px 6px; gap:5px}
+    .modeswitch button .ico{font-size:17px}
+    .stage{padding:10px 9px 0; border-radius:24px}
+    .princess-holder{height:190px; min-height:0}
+    .bubble{padding:11px 12px 9px; border-radius:20px; min-height:0}
+    .bubble .en{font-size:17px}
+    .bubble .ko{font-size:12.5px; margin-top:5px}
+    .bubble .bubble-tools{margin-top:6px}
+    .mini-btn{font-size:11px; padding:5px 9px}
+    .stage-foot{display:none}
+    .panel{gap:10px}
+    .card{padding:12px; border-radius:22px}
+    #micCard{order:1} #chipsCard{order:2} #timerCard{order:3}
+    .mic{width:108px;height:108px;font-size:42px}
+    .mic::before,.mic::after{inset:-10px}
+    .mic-caption{font-size:12.5px}
+    .btn{padding:13px 10px; font-size:15.5px; border-radius:19px}
+    .btn.big{font-size:17px; padding:15px 10px; border-radius:21px}
+    .chip{padding:11px 14px; font-size:14.5px}
+    .timer-head .clock{font-size:22px}
+    .abc-title{font-size:16px}
+    .jewel{width:min(58vw,190px)}
+    .choice{font-size:clamp(30px,9vw,42px); padding:16px 8px}
+    .letters{grid-template-columns:repeat(auto-fill, minmax(48px,1fr)); gap:6px}
+    .letter .up{font-size:17px}
+    .letter .lo{font-size:10.5px}
+    .statgrid{gap:7px}
+    .stat .v{font-size:21px}
+    .miniletters{grid-template-columns:repeat(7,1fr)}
   }
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
@@ -463,7 +495,7 @@
       </div>
 
       <div class="panel">
-        <div class="card">
+        <div class="card" id="timerCard">
           <div class="timer-head">
             <span class="label">오늘의 15분 수다</span>
             <span class="clock" id="clock">15:00</span>
@@ -475,7 +507,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" id="micCard">
           <div class="mic-wrap">
             <button class="mic" id="micBtn" aria-label="마이크 켜고 말하기">🎤<span class="lbl">말하기</span></button>
             <div class="mic-caption" id="micCaption"><b>마이크</b>를 누르고 영어로 말해봐요</div>
@@ -486,7 +518,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" id="chipsCard">
           <div class="chips-title">
             <span>말하기 어려우면 눌러도 돼요</span>
             <span class="helper">Tap a word 👆</span>
