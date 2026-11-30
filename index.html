@@ -1192,17 +1192,39 @@ function recordSentence(s){
 /* ---------------- speech recognition ---------------- */
 const SRClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 let sr = null, srBusy = false, mediaRecorder = null, chunks = [];
+let srLastInterim = '', srLastAlts = [], srGot = false, srManualStop = false;
 
 function setMicLabel(txt){ const l = $('micBtn').querySelector('.lbl'); if(l) l.textContent = txt; }
 function micListening(on){
   $('micBtn').classList.toggle('listening', !!on);
-  if(on) setStage('listening', '미미 목소리를 듣고 있어요...');
+  if(on){
+    setMicLabel('듣고 있어요');
+    setStage('listening', '미미 목소리를 듣고 있어요...');
+  } else {
+    setMicLabel(talk.mode === 'repeat' ? '따라 말하기' : '말하기');
+  }
+}
+function stopActiveMic(){
+  srManualStop = true;
+  if(sr){ try{ sr.stop(); }catch(e){} }
+  if(mediaRecorder && mediaRecorder.state === 'recording'){ try{ mediaRecorder.stop(); }catch(e){} }
+  srBusy = false;
+  micListening(false);
 }
 async function onMic(){
-  if(srBusy) return;
-  if(talk.mode === 'repeat' || talk.mode === 'ask'){
-    // ok
+  if(srBusy){
+    const pending = srLastInterim;
+    const pendingAlts = srLastAlts;
+    stopActiveMic();
+    if(pending && !srGot){
+      srGot = true;
+      handleHeard(pending, pendingAlts);
+    } else {
+      setStage('idle', '공주님이 기다리고 있어요');
+    }
+    return;
   }
+  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
   // 1) Whisper path (AI mode, no Web Speech available)
   if(!SRClass && aiOn()){
     return recordWhisper();
@@ -1211,39 +1233,85 @@ async function onMic(){
   if(SRClass){
     return recognizeOnce();
   }
-  toast('이 브라우저는 마이크 인식을 지원하지 않아요. 단어 카드를 눌러도 돼요!');
-  $('micCaption').innerHTML = '단어 카드를 눌러도 <b>똑같이</b> 놀 수 있어요 👇';
+  toast('Safari로 열면 마이크가 돼요! 지금은 단어 카드를 눌러도 돼요.');
+  $('micCaption').innerHTML = '<b>Safari</b>로 열면 마이크가 돼요 · 지금은 단어 카드 터치 👇';
 }
 function recognizeOnce(){
   try{
     sr = new SRClass();
   }catch(e){ toast('마이크를 켤 수 없어요. 단어 카드를 눌러주세요!'); return; }
   sr.lang = 'en-US';
-  sr.interimResults = false;
-  sr.maxAlternatives = 1;
+  sr.interimResults = true;
+  sr.maxAlternatives = 3;
   sr.continuous = false;
-  srBusy = true; micListening(true);
-  let got = false;
+  srBusy = true; srGot = false; srManualStop = false; srLastInterim = ''; srLastAlts = [];
+  micListening(true);
+  $('micCaption').innerHTML = '듣고 있어요! 영어로 말해봐요 (다시 누르면 끝나요)';
   const stopAll = ()=>{ srBusy = false; micListening(false); try{ sr.stop(); }catch(e){} };
   sr.onresult = ev => {
-    got = true;
-    const text = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript || '').trim();
-    stopAll();
-    handleHeard(text);
+    let interim = '', finalText = '', alts = [];
+    for(let i = 0; i < ev.results.length; i++){
+      const res = ev.results[i];
+      const t = (res[0] && res[0].transcript || '').trim();
+      if(res.isFinal){
+        finalText += (finalText ? ' ' : '') + t;
+        for(let j = 0; j < res.length; j++){
+          const alt = (res[j] && res[j].transcript || '').trim();
+          if(alt) alts.push(alt);
+        }
+      } else {
+        interim += (interim ? ' ' : '') + t;
+      }
+    }
+    if(interim){
+      srLastInterim = interim;
+      srLastAlts = [interim];
+      $('micCaption').innerHTML = '들려요: <b>"' + interim.replace(/</g,'&lt;') + '"</b>';
+    }
+    if(finalText){
+      srGot = true;
+      stopAll();
+      handleHeard(finalText, alts);
+    }
   };
   sr.onerror = ev => {
+    const err = ev && ev.error || '';
+    const wasManual = srManualStop;
     stopAll();
-    if(ev.error === 'not-allowed' || ev.error === 'service-not-allowed'){
-      toast('마이크를 허용해 주세요. 또는 단어 카드를 눌러도 돼요!');
-    } else if(ev.error === 'no-speech'){
-      toast('잘 못 들었어요. 한 번 더 말해볼까요?');
+    if(wasManual && err === 'aborted') return;
+    if(err === 'not-allowed' || err === 'service-not-allowed'){
+      toast('아이패드 설정에서 Safari 마이크 · 키보드 받아쓰기를 허용해 주세요!');
+      $('micCaption').innerHTML = '<b>Safari</b> 마이크 · 설정→키보드→받아쓰기 켜기 필요 (단어 카드도 가능해요)';
+    } else if(err === 'no-speech'){
+      toast('잘 안 들렸어요. 마이크 가까이에서 한 번 더 말해볼까요?');
+      $('micCaption').innerHTML = '잘 안 들렸어요. <b>마이크</b>를 누르고 가까이서 말해봐요';
+    } else if(err === 'audio-capture'){
+      toast('마이크 연결이 잠깐 겹쳤어요. 한 번 더 눌러보세요!');
+      $('micCaption').innerHTML = '마이크를 한 번 더 눌러보세요 (안 되면 단어 카드 터치 👇)';
+    } else if(err === 'network'){
+      toast('인터넷 연결 때문에 음성 인식이 안 됐어요. 단어 카드를 눌러도 돼요!');
     } else {
-      toast('마이크가 잠깐 쉬었어요. 단어 카드를 눌러도 돼요!');
+      toast('마이크가 잠깐 멈췄어요 (' + (err || 'unknown') + '). 한 번 더 눌러보세요!');
     }
     setStage('idle', '공주님이 기다리고 있어요');
   };
-  sr.onend = ()=>{ if(!got){ srBusy = false; micListening(false); } };
-  try{ sr.start(); }catch(e){ srBusy = false; micListening(false); }
+  sr.onend = ()=>{
+    srBusy = false; micListening(false);
+    if(!srGot && srLastInterim){
+      srGot = true;
+      handleHeard(srLastInterim, srLastAlts);
+      return;
+    }
+    if(!srGot){
+      setStage('idle', '공주님이 기다리고 있어요');
+    }
+  };
+  try{
+    setTimeout(()=>{
+      if(!srBusy || srManualStop) return;
+      try{ sr.start(); }catch(e){ srBusy = false; micListening(false); toast('마이크를 켤 수 없어요. Safari에서 열어보세요!'); }
+    }, 180);
+  }catch(e){ srBusy = false; micListening(false); }
 }
 async function recordWhisper(){
   const key = getKey();
@@ -1280,7 +1348,7 @@ async function recordWhisper(){
     srBusy = false; micListening(false);
   }
 }
-function handleHeard(text){
+function handleHeard(text, alts){
   if(!text){ toast('잘 못 들었어요. 한 번 더!'); return; }
   if(talk.mode === 'repeat'){
     // any attempt earns a star; check it's not empty
@@ -1290,7 +1358,9 @@ function handleHeard(text){
   }
   recordWord(firstEnglishWord(text));
   if(aiOn()){ aiTurn(text); return; }
-  const chip = matchChip(text);
+  const candidates = [text].concat(Array.isArray(alts) ? alts : []);
+  let chip = null;
+  for(const c of candidates){ chip = matchChip(c); if(chip) break; }
   if(chip){ respondTo(chip.s, chip.w, chip.ko); }
   else {
     const w = firstEnglishWord(text) || text;
@@ -1780,7 +1850,7 @@ function init(){
   // initial visual states
   $('koToggle').classList.toggle('on', S.koHint);
   $('koSwitch').classList.toggle('on', S.koHint);
-  if(!SRClass && !aiOn()) $('micCaption').innerHTML = '이 기기에서는 <b>단어 카드</b>를 눌러 말해요 👇';
+  if(!SRClass && !aiOn()) $('micCaption').innerHTML = '<b>Safari</b>로 열면 마이크가 돼요 · 지금은 단어 카드 터치 👇';
   document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('on', Math.abs(parseFloat(b.dataset.rate) - S.rate) < 0.01));
   $('princessImg').addEventListener('error', ()=>{
     // graceful fallback: hide broken image, keep bubble usable
