@@ -140,9 +140,16 @@
   .mini-btn.on{background:#e3d6ff}
   .mini-btn:active{transform:scale(.95)}
 
-  .princess-holder{position:relative; z-index:2; display:flex; justify-content:center; align-items:flex-end; height:min(50vh, 420px); min-height:230px}
-  .princess-holder picture{height:100%; display:flex; align-items:flex-end; justify-content:center}
-  .princess-holder img{height:100%; width:auto; max-width:100%; object-fit:contain; filter:drop-shadow(0 16px 22px rgba(150,100,170,.22)); transform-origin:50% 92%}
+  .princess-holder{position:relative; z-index:2; display:flex; justify-content:center; align-items:flex-end; height:min(48vh, 400px); min-height:220px; padding:0 4px}
+  .portrait{
+    position:relative; height:100%; padding:7px; border-radius:36px;
+    background:linear-gradient(160deg,#fffdf6 0%,#fff8fb 60%,#fdf2ff 100%);
+    box-shadow:0 0 0 2px rgba(255,205,120,.55), 0 22px 36px -22px rgba(150,90,160,.6), inset 0 1px 0 #fff;
+    display:flex; justify-content:center; align-items:stretch;
+  }
+  .portrait::before{content:'👑'; position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:24px; filter:drop-shadow(0 4px 6px rgba(220,160,40,.35)); z-index:3}
+  .portrait picture{display:flex; height:100%}
+  .portrait img{height:100%; width:auto; max-width:100%; object-fit:cover; object-position:50% 6%; border-radius:29px; display:block}
   .stage.idle .princess-holder img{animation:bob 3.6s ease-in-out infinite}
   .stage.speaking .princess-holder img{animation:bounce .62s ease-in-out infinite alternate}  @keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)} 50%{transform:translateY(-9px) rotate(.6deg)}}
   @keyframes bounce{from{transform:translateY(0) scale(1)} to{transform:translateY(-11px) scale(1.015)}}
@@ -443,10 +450,12 @@
             <p class="ko show" id="bubbleKo">안녕! 나는 루미 공주야. 같이 이야기하자!</p>
           </div>
           <div class="princess-holder">
-            <picture>
-              <source srcset="assets/princess-main.webp" type="image/webp">
-              <img id="princessImg" src="assets/princess-main.png" alt="루미 공주와 하얀 토끼">
-            </picture>
+            <div class="portrait">
+              <picture>
+                <source srcset="assets/princess-main.webp" type="image/webp">
+                <img id="princessImg" src="assets/princess-main.png" alt="루미 공주와 하얀 토끼">
+              </picture>
+            </div>
           </div>
           <div class="listen-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="stage-foot"><span class="dot" id="statusDot"></span><span id="statusText">공주님이 기다리고 있어요</span></div>
@@ -1047,8 +1056,8 @@ function askNext(greeting){
   const theme = nextTheme();
   const turn = pickTurn(theme);
   talk.theme = theme; talk.turn = turn;
-  const en = greeting ? "Hello! I'm Princess Lumi. " + turn.q : turn.q;
-  const ko = greeting ? "안녕! 나는 루미 공주야. " + turn.ko : turn.ko;
+  const en = greeting && !/^hello/i.test(turn.q) ? "Hello! I'm Princess Lumi. " + turn.q : turn.q;
+  const ko = greeting && !/^hello/i.test(turn.q) ? "안녕! 나는 루미 공주야. " + turn.ko : turn.ko;
   setBubble(en, ko);
   rememberSpeech(en, ko);
   setStage('speaking', '공주님이 이야기하고 있어요');
