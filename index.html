@@ -132,7 +132,7 @@
     font-size:15px; color:var(--ink-soft); margin:7px 0 0; line-height:1.4; display:none;
   }
   .bubble .ko.show{display:block}
-  .bubble .bubble-tools{position:absolute; right:10px; top:10px; display:flex; gap:6px}
+  .bubble .bubble-tools{display:flex; justify-content:flex-end; gap:6px; margin-top:8px}
   .mini-btn{
     border:0; border-radius:999px; padding:6px 11px; font-family:var(--font-ko); font-size:12.5px;
     background:#f3ecff; color:#6a5192; cursor:pointer; box-shadow:inset 0 1px 0 #fff;
@@ -140,9 +140,9 @@
   .mini-btn.on{background:#e3d6ff}
   .mini-btn:active{transform:scale(.95)}
 
-  .princess-holder{position:relative; z-index:2; display:flex; justify-content:center; align-items:flex-end; height:min(46vh, 380px); min-height:230px}
-  .princess-holder picture{display:flex; max-height:100%; max-width:100%; align-items:flex-end; justify-content:center}
-  .princess-holder img{max-height:100%; max-width:100%; object-fit:contain; filter:drop-shadow(0 16px 22px rgba(150,100,170,.22)); transform-origin:50% 92%}
+  .princess-holder{position:relative; z-index:2; display:flex; justify-content:center; align-items:flex-end; height:min(50vh, 420px); min-height:230px}
+  .princess-holder picture{height:100%; display:flex; align-items:flex-end; justify-content:center}
+  .princess-holder img{height:100%; width:auto; max-width:100%; object-fit:contain; filter:drop-shadow(0 16px 22px rgba(150,100,170,.22)); transform-origin:50% 92%}
   .stage.idle .princess-holder img{animation:bob 3.6s ease-in-out infinite}
   .stage.speaking .princess-holder img{animation:bounce .62s ease-in-out infinite alternate}  @keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)} 50%{transform:translateY(-9px) rotate(.6deg)}}
   @keyframes bounce{from{transform:translateY(0) scale(1)} to{transform:translateY(-11px) scale(1.015)}}
