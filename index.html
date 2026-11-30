@@ -1047,6 +1047,7 @@ const RECAST_LEAD = ["Can you say: ", "Let's say it together: ", "Now you say: "
 
 /* conversation state */
 let talk = { mode:'ask', turn:null, theme:null, chip:null, awaiting:false, started:false };
+let starLocked = false;
 let currentView = 'talk';
 let themeOrder = [];
 let turnCount = 0;
@@ -1109,9 +1110,18 @@ function askNext(greeting){
   })();
 }
 function onChip(c){
+  if(c.act === 'done'){ repeatSuccess(); return; }
+  if(c.act === 'replay'){ replay(); return; }
   talk.chip = c;
   recordWord(c.w);
   respondTo(c.s, c.w, c.ko);
+}
+function replay(){
+  const target = talk.target || lastSpoken.en;
+  talk.mode = 'repeat';
+  const en = 'Say it with me: ' + target;
+  setBubble(en, '같이 말해보자: ' + target, target);
+  speak(target, {rate:0.8});
 }
 function respondTo(target, saidWord, saidKo){
   // Princess praises, then recasts a short sentence to repeat.
@@ -1126,8 +1136,8 @@ function respondTo(target, saidWord, saidKo){
   setMicLabel('따라 말하기');
   $('micCaption').innerHTML = '공주님을 <b>따라 말하고</b> ⭐를 받아요';
   renderChips([
-    { w:'다 했어요', ko:'따라 말했어요', s:target, e:'⭐' },
-    { w:'다시 듣기', ko:'한 번 더', s:target, e:'🔁' }
+    { w:'다 했어요', ko:'따라 말했어요', s:target, e:'⭐', act:'done' },
+    { w:'다시 듣기', ko:'한 번 더', s:target, e:'🔁', act:'replay' }
   ]);
   (async ()=>{
     await speak(en, {rate: 0.86});
@@ -1137,7 +1147,9 @@ function respondTo(target, saidWord, saidKo){
   if(saidWord) recordSentence(target);
 }
 function repeatSuccess(){
-  if(talk.mode !== 'repeat'){ askNext(false); return; }
+  if(talk.mode !== 'repeat' || starLocked) { if(talk.mode !== 'repeat') askNext(false); return; }
+  starLocked = true;
+  setTimeout(()=>{ starLocked = false; }, 1500);
   addStar(1);
   confetti();
   const praise = pick(["Wonderful! You said it!", "Yay! Perfect sentence!", "Amazing! I'm so proud!", "You sound like a princess!"]);
@@ -1350,7 +1362,7 @@ async function aiTurn(childText){
     talk.mode = 'repeat'; talk.target = target; talk.awaiting = false;
     setMicLabel('따라 말하기');
     $('micCaption').innerHTML = '공주님을 <b>따라 말하고</b> ⭐를 받아요';
-    renderChips([{ w:'다 했어요', ko:'따라 말했어요', s:target, e:'⭐' }, { w:'다시 듣기', ko:'한 번 더', s:target, e:'🔁' }]);
+    renderChips([{ w:'다 했어요', ko:'따라 말했어요', s:target, e:'⭐', act:'done' }, { w:'다시 듣기', ko:'한 번 더', s:target, e:'🔁', act:'replay' }]);
     setStage('speaking', '공주님이 대답해요');
     await speak(say + ' ' + target, {rate:0.86});
     if(S.koHint && ko) setTimeout(()=> Voice.sayKo(ko), 150);
@@ -1657,7 +1669,7 @@ function init(){
     $('koToggle').setAttribute('aria-pressed', S.koHint);
     $('bubbleKo').classList.toggle('show', S.koHint && !!$('bubbleKo').textContent);
     $('koSwitch').classList.toggle('on', S.koHint);
-    if(talk.turn) renderChips(talk.mode === 'repeat' ? [{ w:'다 했어요', ko:'따라 말했어요', s:talk.target, e:'⭐' }, { w:'다시 듣기', ko:'한 번 더', s:talk.target, e:'🔁' }] : talk.turn.chips);
+    if(talk.turn) renderChips(talk.mode === 'repeat' ? [{ w:'다 했어요', ko:'따라 말했어요', s:talk.target, e:'⭐', act:'done' }, { w:'다시 듣기', ko:'한 번 더', s:talk.target, e:'🔁', act:'replay' }] : talk.turn.chips);
     toast(S.koHint ? '한글 힌트를 켰어요' : '한글 힌트를 껐어요');
   });
 
