@@ -57,7 +57,7 @@
   header.top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 12px}
   .brand{display:flex; align-items:center; gap:8px; font-size:20px; line-height:1.1; letter-spacing:-.02em; flex:1 1 auto; min-width:0}
   .brand .crown{font-size:26px; filter:drop-shadow(0 4px 6px rgba(240,160,90,.35))}
-  .brand b{font-weight:400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand b{font-weight:400; white-space:nowrap; line-height:1.3; display:block}
   .brand small{display:block; font-family:var(--font-en); font-size:12px; color:var(--ink-soft); letter-spacing:.06em}
   .top-actions{display:flex; align-items:center; gap:8px}
   .star-badge{
@@ -514,9 +514,10 @@
             <span class="emoji" id="wcEmoji">🍎</span>
             <div class="wtxt">
               <div class="w1" id="wcWord">A is for apple!</div>
-              <div class="w2" id="wcKo">에이, 에이 이즈 포어 애플!</div>
+              <div class="w2" id="wcKo">A는 사과(apple)의 A!</div>
             </div>
             <button class="wsay" id="wcSay" aria-label="다시 듣기">🔊</button>
+            <button class="wsay" id="wcFollow" aria-label="따라 말했어요">⭐</button>
           </div>
         </div>
         <div class="card" style="margin-top:12px">
@@ -1428,7 +1429,7 @@ function chooseAbc(o, btn){
     confettiSmall();
     $('wcEmoji').textContent = item.e;
     $('wcWord').textContent = item.L + ' is for ' + item.w + '!';
-    $('wcKo').textContent = item.L + '! ' + item.L + ' 이즈 포어 ' + item.w;
+    $('wcKo').textContent = item.L + '는 ' + item.ko + '(' + item.w + ')의 ' + item.L + '!';
     $('wordcard').classList.add('show');
     const sentence = item.L + '! ' + item.L + ' is for ' + item.w + '!';
     setBubble(sentence, item.L + '! ' + item.L + ' 이즈 포어 ' + item.w + ' (' + item.ko + ')', '');
@@ -1436,8 +1437,7 @@ function chooseAbc(o, btn){
     setStage('speaking', '정답이에요! 정말 잘했어요');
     speak(sentence, {rate:0.82});
     // small local voices for letter name
-    if(S.koHint) setTimeout(()=> Voice.sayKo('정답! ' + item.ko), 1500);
-    recordSentence(sentence);
+    if(S.koHint) setTimeout(()=> Voice.sayKo('정답! ' + item.ko), 1500);    recordSentence(item.L + ' is for ' + item.w + '!');
     setTimeout(()=> setStage('idle', '공주님이 기다리고 있어요'), 2600);
   } else {
     btn.classList.add('wrong');
@@ -1553,7 +1553,7 @@ function renderReport(){
   days.forEach(d => {
     const col = document.createElement('div'); col.className = 'col';
     const bar = document.createElement('div'); bar.className = 'barv';
-    bar.style.height = Math.max(3, Math.round(d.stars/max*46)) + 'px';
+    bar.style.height = Math.max(6, Math.round(d.stars/max*46)) + 'px';
     bar.style.opacity = d.stars ? 1 : .35;
     const lab = document.createElement('div'); lab.className = 'd'; lab.textContent = d.label;
     col.appendChild(bar); col.appendChild(lab);
@@ -1633,6 +1633,14 @@ function init(){
   $('abcAgainBtn').addEventListener('click', ()=> newQuestion());
   $('abcSayBtn').addEventListener('click', speakAbcCurrent);
   $('wcSay').addEventListener('click', ()=>{ const it = abc.current; if(it) speak(it.L + '! ' + it.L + ' is for ' + it.w + '!', {rate:0.8}); });
+  $('wcFollow').addEventListener('click', ()=>{
+    const it = abc.current; if(!it) return;
+    addStar(1); confettiSmall();
+    recordSentence(it.L + ' is for ' + it.w + '!');
+    toast('따라 말했어요! 별 하나 더 ⭐');
+    speak('Wonderful! ' + it.L + ' is for ' + it.w + '!', {rate:0.82});
+    setBubble('Yay! ' + it.L + ' is for ' + it.w + '!', '와, 정말 잘했어!', '');
+  });
 
   // celebration
   $('celebrateClose').addEventListener('click', ()=> $('celebrateOverlay').classList.remove('show'));
