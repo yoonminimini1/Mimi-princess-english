@@ -799,14 +799,8 @@ const Voice = {
     });
   },
   async sayKo(text){
-    if(!('speechSynthesis' in window) || !text) return;
-    try{
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR'; u.rate = 0.98; u.pitch = 1.0;
-      const ko = (window.speechSynthesis.getVoices()||[]).find(v => /^ko/i.test(v.lang||''));
-      if(ko) u.voice = ko;
-      window.speechSynthesis.speak(u);
-    }catch(e){}
+    /* Korean stays on screen as text; skip robotic Korean TTS */
+    return;
   }
 };
 
@@ -1448,6 +1442,7 @@ function newQuestion(){
   $('wordcard').classList.remove('show');
   $('abcFeedback').textContent = '';
   $('abcFeedback').className = 'abc-feedback';
+  $('wcFollow').disabled = false;
   const fresh = LETTERS.filter(x => !S.abc[x.L]);
   const pool = fresh.length ? fresh : LETTERS;
   const item = pick(pool);
@@ -1706,7 +1701,8 @@ function init(){
   $('abcSayBtn').addEventListener('click', speakAbcCurrent);
   $('wcSay').addEventListener('click', ()=>{ const it = abc.current; if(it) speak(it.L + '! ' + it.L + ' is for ' + it.w + '!', {rate:0.8}); });
   $('wcFollow').addEventListener('click', ()=>{
-    const it = abc.current; if(!it) return;
+    const it = abc.current; if(!it || $('wcFollow').disabled) return;
+    $('wcFollow').disabled = true;
     addStar(1); confettiSmall();
     recordSentence(it.L + ' is for ' + it.w + '!');
     toast('따라 말했어요! 별 하나 더 ⭐');
