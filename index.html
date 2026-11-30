@@ -142,14 +142,14 @@
 
   .princess-holder{position:relative; z-index:2; display:flex; justify-content:center; align-items:flex-end; height:min(48vh, 400px); min-height:220px; padding:0 4px}
   .portrait{
-    position:relative; height:100%; padding:7px; border-radius:36px;
+    position:relative; height:100%; min-height:0; aspect-ratio:1199 / 1312; max-width:100%; padding:7px; border-radius:36px;
     background:linear-gradient(160deg,#fffdf6 0%,#fff8fb 60%,#fdf2ff 100%);
     box-shadow:0 0 0 2px rgba(255,205,120,.55), 0 22px 36px -22px rgba(150,90,160,.6), inset 0 1px 0 #fff;
     display:flex; justify-content:center; align-items:stretch;
   }
   .portrait::before{content:'👑'; position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:24px; filter:drop-shadow(0 4px 6px rgba(220,160,40,.35)); z-index:3}
-  .portrait picture{display:flex; height:100%}
-  .portrait img{height:100%; width:auto; max-width:100%; object-fit:cover; object-position:50% 6%; border-radius:29px; display:block}
+  .portrait picture{display:block; height:100%; width:100%}
+  .portrait img{height:100%; width:100%; object-fit:cover; object-position:50% 6%; border-radius:29px; display:block}
   .stage.idle .princess-holder img{animation:bob 3.6s ease-in-out infinite}
   .stage.speaking .princess-holder img{animation:bounce .62s ease-in-out infinite alternate}  @keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)} 50%{transform:translateY(-9px) rotate(.6deg)}}
   @keyframes bounce{from{transform:translateY(0) scale(1)} to{transform:translateY(-11px) scale(1.015)}}
