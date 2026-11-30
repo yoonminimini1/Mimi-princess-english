@@ -1491,9 +1491,7 @@ function chooseAbc(o, btn){
     $('wcKo').textContent = item.L + '는 ' + item.ko + '(' + item.w + ')의 ' + item.L + '!';
     $('wordcard').classList.add('show');
     const sentence = item.L + '! ' + item.L + ' is for ' + item.w + '!';
-    setBubble(sentence, item.L + '는 ' + item.ko + '의 ' + item.L + '!', '');
     abcFeedback('정답! ' + item.L + ' is for ' + item.w + ' ' + item.e, 'good');
-    rememberSpeech(sentence, '');
     setStage('speaking', '정답이에요! 정말 잘했어요');
     speak(sentence, {rate:0.82});
     // small local voices for letter name
@@ -1514,7 +1512,6 @@ function chooseAbc(o, btn){
     } else {
       abcFeedback('Oops! 다시 한 번 찾아보자 💕 ' + hint, 'oops');
     }
-    setBubble('Oops! Try again, sweetie!', '괜찮아! 다시 찾아보자. ' + hint, '');
     speak('Oops! Try again!');
   }
 }
@@ -1535,7 +1532,6 @@ function speakAbcCurrent(){
   const item = abc.current;
   if(!item) return;
   const s = item.L + '! ' + item.L.toLowerCase() + '. ' + item.L + ' is for ' + item.w + '!';
-  setBubble(s, item.L + ' 대문자와 ' + item.L.toLowerCase() + ' 소문자, ' + item.ko, '');
   speak(s, {rate:0.8});
   if(S.koHint) setTimeout(()=> Voice.sayKo(item.L + '! ' + item.ko), 1600);
 }
@@ -1707,7 +1703,6 @@ function init(){
     recordSentence(it.L + ' is for ' + it.w + '!');
     toast('따라 말했어요! 별 하나 더 ⭐');
     speak('Wonderful! ' + it.L + ' is for ' + it.w + '!', {rate:0.82});
-    setBubble('Yay! ' + it.L + ' is for ' + it.w + '!', '와, 정말 잘했어!', '');
   });
 
   // celebration
