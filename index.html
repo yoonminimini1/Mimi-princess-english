@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffe6f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="미미 영어놀이">
+<title>👸 미미 공주 영어 놀이터</title>
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ffa8cd; --pink-deep:#f973b0; --pink-soft:#ffe3f0;
+    --lav:#b9a4ff; --lav-soft:#eee7ff;
+    --mint:#7fe0cf; --mint-soft:#dcfbf4;
+    --gold:#ffc94d; --gold-deep:#f2a825;
+    --cream:#fffaf3; --ink:#4b3556; --ink-soft:#7d6887;
+    --card:rgba(255,255,255,.82);
+    --shadow:0 18px 40px -18px rgba(150,90,160,.45);
+    --shadow-soft:0 10px 26px -14px rgba(150,90,160,.4);
+    --radius:30px;
+    --font-ko:'Jua','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+    --font-en:'Baloo 2','Jua','Trebuchet MS',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:var(--font-ko); color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #ffe9f6 0%, rgba(255,233,246,0) 60%),
+      radial-gradient(900px 600px at 100% 0%, #e9e2ff 0%, rgba(233,226,255,0) 55%),
+      radial-gradient(900px 700px at 50% 110%, #dffaf2 0%, rgba(223,250,242,0) 60%),
+      linear-gradient(165deg,#fff6fb 0%,#f7f1ff 48%,#eefcf8 100%);
+    min-height:100dvh; overflow-x:hidden;
+    -webkit-user-select:none; user-select:none;
+    touch-action:manipulation;
+  }
+  /* floating background sparkles */
+  .sky{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+  .sky span{position:absolute; font-size:26px; opacity:.5; animation:drift linear infinite}
+  @keyframes drift{
+    0%{transform:translateY(12vh) rotate(0deg); opacity:0}
+    12%{opacity:.55}
+    88%{opacity:.45}
+    100%{transform:translateY(-115vh) rotate(320deg); opacity:0}
+  }
+  .wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:12px 14px 28px; padding-bottom:max(28px, env(safe-area-inset-bottom))}
+
+  /* ---------- header ---------- */
+  header.top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 12px}
+  .brand{display:flex; align-items:center; gap:8px; font-size:20px; line-height:1.1; letter-spacing:-.02em; flex:1 1 auto; min-width:0}
+  .brand .crown{font-size:26px; filter:drop-shadow(0 4px 6px rgba(240,160,90,.35))}
+  .brand b{font-weight:400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand small{display:block; font-family:var(--font-en); font-size:12px; color:var(--ink-soft); letter-spacing:.06em}
+  .top-actions{display:flex; align-items:center; gap:8px}
+  .star-badge{
+    display:flex; align-items:center; gap:6px; padding:8px 15px 8px 11px; border-radius:999px;
+    background:linear-gradient(180deg,#fff5d6,#ffe7a8); box-shadow:var(--shadow-soft), inset 0 1px 0 #fff;
+    font-size:17px; color:#8a5a00;
+  }
+  .star-badge .n{font-family:var(--font-en); font-weight:800; font-size:19px; min-width:1ch}
+  .gear{
+    width:44px; height:44px; border-radius:50%; border:0; background:var(--card);
+    box-shadow:var(--shadow-soft), inset 0 1px 0 #fff; font-size:19px; cursor:pointer; color:var(--ink-soft);
+    display:grid; place-items:center;
+  }
+  .gear:active{transform:scale(.94)}
+
+  /* mode switch */
+  .modeswitch{
+    display:flex; gap:4px; padding:5px; border-radius:999px; background:rgba(255,255,255,.7);
+    box-shadow:var(--shadow-soft), inset 0 1px 0 #fff; width:100%; max-width:520px; margin:0 auto 14px;
+  }
+  .modeswitch button{
+    flex:1; border:0; background:transparent; border-radius:999px; padding:11px 8px; font-family:var(--font-ko);
+    font-size:16px; color:var(--ink-soft); cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px;
+    transition:background .2s, color .2s, transform .12s;
+  }
+  .modeswitch button .ico{font-size:20px}
+  .modeswitch button.on{
+    background:linear-gradient(180deg,#ffd0e5,#ffb2d4); color:#5b2b46;
+    box-shadow:0 6px 14px -8px rgba(220,100,160,.9), inset 0 1px 0 #fff8;
+  }
+  .modeswitch button:active{transform:scale(.98)}
+
+  /* ---------- layout ---------- */
+  .view{display:none; animation:fadeUp .35s ease both}
+  .view.on{display:block}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+  .talkgrid{display:grid; grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr); gap:16px; align-items:start}
+  @media (max-width:900px){ .talkgrid{grid-template-columns:1fr} }
+
+  /* ---------- princess stage ---------- */
+  .stage{
+    position:relative; border-radius:var(--radius); padding:14px 14px 0; overflow:hidden;
+    background:
+      radial-gradient(120% 80% at 50% 0%, #fffdf8 0%, #fff2fa 48%, #f1eaff 100%);
+    box-shadow:var(--shadow), inset 0 1px 0 #fff;
+    border:2px solid rgba(255,255,255,.9);
+  }
+  .stage::after{
+    content:''; position:absolute; left:-10%; right:-10%; bottom:-8%; height:38%;
+    background:radial-gradient(60% 100% at 50% 100%, rgba(255,214,235,.85), rgba(255,214,235,0) 70%);
+    pointer-events:none;
+  }
+  .bubble{
+    position:relative; z-index:3; background:rgba(255,255,255,.95); border-radius:24px;
+    padding:14px 16px 12px; box-shadow:0 14px 30px -18px rgba(140,80,150,.6), inset 0 1px 0 #fff;
+    border:2px solid #fff; margin-bottom:8px; min-height:96px;
+  }
+  .bubble::after{
+    content:''; position:absolute; left:38px; bottom:-11px; width:20px; height:20px; background:#fff;
+    transform:rotate(45deg); border-radius:0 0 4px 0; box-shadow:6px 6px 12px -8px rgba(140,80,150,.35);
+  }
+  .bubble .en{
+    font-family:var(--font-en); font-size:23px; line-height:1.32; font-weight:600; letter-spacing:.005em;
+    color:#4a2b4f; margin:0;
+  }
+  .bubble .en .hl{
+    background:linear-gradient(180deg,transparent 58%, #ffe08a 58%, #ffe08a 94%, transparent 94%);
+    padding:0 2px; border-radius:4px;
+  }
+  .bubble .ko{
+    font-size:15px; color:var(--ink-soft); margin:7px 0 0; line-height:1.4; display:none;
+  }
+  .bubble .ko.show{display:block}
+  .bubble .bubble-tools{position:absolute; right:10px; top:10px; display:flex; gap:6px}
+  .mini-btn{
+    border:0; border-radius:999px; padding:6px 11px; font-family:var(--font-ko); font-size:12.5px;
+    background:#f3ecff; color:#6a5192; cursor:pointer; box-shadow:inset 0 1px 0 #fff;
+  }
+  .mini-btn.on{background:#e3d6ff}
+  .mini-btn:active{transform:scale(.95)}
+
+  .princess-holder{position:relative; z-index:2; display:flex; justify-content:center; align-items:flex-end; height:min(46vh, 380px); min-height:230px}
+  .princess-holder picture{display:flex; max-height:100%; max-width:100%; align-items:flex-end; justify-content:center}
+  .princess-holder img{max-height:100%; max-width:100%; object-fit:contain; filter:drop-shadow(0 16px 22px rgba(150,100,170,.22)); transform-origin:50% 92%}
+  .stage.idle .princess-holder img{animation:bob 3.6s ease-in-out infinite}
+  .stage.speaking .princess-holder img{animation:bounce .62s ease-in-out infinite alternate}  @keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)} 50%{transform:translateY(-9px) rotate(.6deg)}}
+  @keyframes bounce{from{transform:translateY(0) scale(1)} to{transform:translateY(-11px) scale(1.015)}}
+  .stage.listening{box-shadow:var(--shadow), 0 0 0 4px rgba(127,224,207,.55), inset 0 1px 0 #fff}
+
+  .listen-waves{position:absolute; inset:auto 0 14px; display:none; justify-content:center; gap:6px; z-index:4}
+  .stage.listening .listen-waves{display:flex}
+  .listen-waves i{width:7px; height:16px; border-radius:6px; background:#7fe0cf; animation:wave .9s ease-in-out infinite}
+  .listen-waves i:nth-child(2){animation-delay:.12s} .listen-waves i:nth-child(3){animation-delay:.24s}
+  .listen-waves i:nth-child(4){animation-delay:.36s} .listen-waves i:nth-child(5){animation-delay:.48s}
+  @keyframes wave{0%,100%{height:8px; opacity:.6} 50%{height:28px; opacity:1}}
+
+  .stage-foot{position:relative; z-index:3; display:flex; align-items:center; justify-content:center; gap:8px; padding:8px 0 12px; color:var(--ink-soft); font-size:13px}
+  .stage-foot .dot{width:7px;height:7px;border-radius:50%;background:#7fe0cf; box-shadow:0 0 0 4px #dcfbf4}
+
+  /* ---------- control panel ---------- */
+  .panel{display:flex; flex-direction:column; gap:12px}
+  .card{
+    background:var(--card); border-radius:var(--radius); padding:14px; border:2px solid rgba(255,255,255,.9);
+    box-shadow:var(--shadow-soft), inset 0 1px 0 #fff; backdrop-filter:blur(8px);
+  }
+  .timer-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:9px}
+  .timer-head .label{font-size:14.5px; color:var(--ink-soft)}
+  .timer-head .clock{font-family:var(--font-en); font-weight:800; font-size:24px; color:#c0498c; letter-spacing:.02em}
+  .bar{height:18px; border-radius:999px; background:#f2e8f6; overflow:hidden; position:relative; box-shadow:inset 0 2px 5px rgba(120,80,140,.14)}
+  .bar > i{
+    display:block; height:100%; width:0%; border-radius:999px;
+    background:linear-gradient(90deg,#ffc9e0,#ff9dca 45%,#c9a6ff 100%);
+    transition:width .8s cubic-bezier(.2,.8,.2,1);
+    box-shadow:0 0 12px rgba(255,157,202,.8);
+  }
+  .bar .ticks{position:absolute; inset:0; display:flex; justify-content:space-between; padding:0 7px; align-items:center; pointer-events:none}
+  .bar .ticks b{width:3px;height:7px;border-radius:2px;background:rgba(255,255,255,.75)}
+  .timer-sub{display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:13px; color:var(--ink-soft)}
+  .timer-sub .stars{display:flex; gap:3px; font-size:17px; letter-spacing:-1px}
+  .timer-sub .stars span{opacity:.25; filter:grayscale(1); transition:all .3s}
+  .timer-sub .stars span.on{opacity:1; filter:none; transform:scale(1.08)}
+
+  .mic-wrap{display:flex; flex-direction:column; align-items:center; gap:10px; padding:4px 0}
+  .mic{
+    position:relative; width:132px; height:132px; border-radius:50%; border:0; cursor:pointer;
+    background:radial-gradient(circle at 34% 26%, #ffd7e9 0%, #ff9ac8 45%, #f264a8 100%);
+    box-shadow:0 18px 34px -14px rgba(226,80,150,.75), inset 0 -8px 14px rgba(190,40,110,.25), inset 0 8px 12px rgba(255,255,255,.6);
+    display:grid; place-items:center; color:#fff; font-size:52px; line-height:1;
+    transition:transform .14s ease;
+  }
+  .mic:active{transform:scale(.95)}
+  .mic::before,.mic::after{
+    content:''; position:absolute; inset:-14px; border-radius:50%; border:3px solid rgba(255,154,200,.5);
+    animation:ring 2.6s ease-out infinite;
+  }
+  .mic::after{animation-delay:1.3s}
+  @keyframes ring{0%{transform:scale(.86); opacity:.85} 70%{transform:scale(1.2); opacity:0} 100%{opacity:0}}
+  .mic .lbl{position:absolute; bottom:-2px; font-size:12px; font-family:var(--font-ko); color:#a12c68; background:#fff0f7; padding:3px 10px; border-radius:999px; box-shadow:0 4px 10px -6px #c2608f}
+  .mic.listening{background:radial-gradient(circle at 34% 26%, #ccfff3 0%, #7fe0cf 50%, #35b8a3 100%); box-shadow:0 18px 34px -14px rgba(40,160,140,.7), inset 0 -8px 14px rgba(20,120,105,.25), inset 0 8px 12px rgba(255,255,255,.6)}
+  .mic.listening::before,.mic.listening::after{border-color:rgba(127,224,207,.65)}
+  .mic-caption{font-size:14px; color:var(--ink-soft); text-align:center; line-height:1.35; min-height:19px}
+  .mic-caption b{color:#c0498c; font-weight:400}
+
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .btn{
+    border:0; border-radius:22px; padding:15px 12px; font-family:var(--font-ko); font-size:17px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px; color:#4a2b4f;
+    background:linear-gradient(180deg,#fff,#f8effa); box-shadow:0 8px 18px -12px rgba(140,90,150,.7), inset 0 1px 0 #fff;
+    border:2px solid #fff; transition:transform .12s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:linear-gradient(180deg,#ffe9f4,#ffcfe6); color:#a12c68}
+  .btn.mint{background:linear-gradient(180deg,#e8fff9,#c6f6ea); color:#1d7d6c}
+  .btn.gold{background:linear-gradient(180deg,#fff7dd,#ffe6a3); color:#8a5a00}
+  .btn.big{font-size:19px; padding:17px 14px; border-radius:24px}
+  .btn .ico{font-size:21px}
+  .btn:disabled{opacity:.45; pointer-events:none}
+
+  .chips-title{font-size:13px; color:var(--ink-soft); margin:2px 2px 8px; display:flex; justify-content:space-between; align-items:center; gap:8px}
+  .chips-title span.helper{font-size:12px; color:#a48bb2}
+  .chips{display:flex; flex-wrap:wrap; gap:9px}
+  .chip{
+    border:0; border-radius:999px; padding:13px 17px; font-family:var(--font-ko); font-size:16px; cursor:pointer;
+    background:linear-gradient(180deg,#fff,#fdf4ff); box-shadow:0 7px 16px -11px rgba(140,90,150,.9), inset 0 1px 0 #fff;
+    border:2px solid #fff; color:#4a2b4f; display:flex; align-items:center; gap:7px; transition:transform .12s;
+  }
+  .chip:active{transform:scale(.95)}
+  .chip .em{font-size:20px}
+  .chip .ko{font-size:12px; color:#a48bb2; margin-left:2px}
+  .chip.hot{background:linear-gradient(180deg,#fff4fa,#ffdcec); border-color:#ffd0e6}
+
+  /* ---------- ABC view ---------- */
+  .abc-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+  .abc-title{display:flex; align-items:center; gap:8px; font-size:18px}
+  .abc-title .ico{font-size:23px}
+  .pillstat{display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.8); border-radius:999px; padding:7px 14px; font-size:14px; color:#6a5192; box-shadow:var(--shadow-soft)}
+  .pillstat b{font-family:var(--font-en); font-weight:800; font-size:17px; color:#8a5ad6}
+
+  .abcgrid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:16px; align-items:start}
+  @media (max-width:900px){ .abcgrid{grid-template-columns:1fr} }
+
+  .quest{
+    border-radius:var(--radius); padding:16px; text-align:center; position:relative; overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%, #fffdf7 0%, #fff2fa 55%, #f0e9ff 100%);
+    box-shadow:var(--shadow), inset 0 1px 0 #fff; border:2px solid #fff;
+  }
+  .quest .q-label{font-size:14px; color:var(--ink-soft); margin:2px 0 6px}
+  .quest .q-label b{color:#c0498c; font-weight:400}
+  .jewel{
+    width:min(44vw, 210px); aspect-ratio:1/1; margin:6px auto 10px; border-radius:44% 44% 40% 40%/48% 48% 36% 36%;
+    display:grid; place-items:center; position:relative;
+    background:
+      radial-gradient(circle at 32% 24%, #ffffff 0%, rgba(255,255,255,0) 42%),
+      linear-gradient(155deg,#ffd6ea 0%, #f9a8cf 38%, #c9a4ff 78%, #a98bff 100%);
+    box-shadow:0 22px 34px -18px rgba(180,110,190,.8), inset 0 -10px 18px rgba(120,60,150,.22), inset 0 8px 14px rgba(255,255,255,.7);
+    border:5px solid #fff6fb;
+  }
+  .jewel::before{content:''; position:absolute; inset:10px; border-radius:inherit; border:2px dashed rgba(255,255,255,.6)}
+  .jewel .glyph{font-family:var(--font-en); font-weight:800; font-size:clamp(80px,17vw,132px); line-height:1; color:#fff; text-shadow:0 5px 0 rgba(160,60,130,.35), 0 12px 22px rgba(140,50,120,.35)}
+  .jewel.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{0%{transform:scale(1)} 45%{transform:scale(1.08) rotate(-2deg)} 100%{transform:scale(1)}}
+  .crowns{position:absolute; font-size:22px; opacity:.85}
+  .crowns.c1{left:8%; top:8%} .crowns.c2{right:9%; top:14%} .crowns.c3{left:14%; bottom:10%} .crowns.c4{right:12%; bottom:12%}
+
+  .choices{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px}
+  .choice{
+    border:0; border-radius:24px; padding:20px 10px; cursor:pointer; position:relative;
+    font-family:var(--font-en); font-weight:800; font-size:clamp(34px,7.2vw,52px); color:#5d3a66;
+    background:linear-gradient(180deg,#fff,#f7effd); box-shadow:0 12px 22px -16px rgba(140,90,150,.9), inset 0 1px 0 #fff;
+    border:3px solid #fff; transition:transform .12s, box-shadow .2s, background .2s;
+  }
+  .choice:active{transform:scale(.96)}
+  .choice.correct{background:linear-gradient(180deg,#e9fff8,#bdf6e6); border-color:#a7f0dd; box-shadow:0 0 0 5px rgba(127,224,207,.35)}
+  .choice.wrong{animation:shake .45s; background:linear-gradient(180deg,#fff0f4,#ffd9e4)}
+  .choice:disabled{opacity:.5}
+  @keyframes shake{0%,100%{transform:translateX(0)} 20%{transform:translateX(-7px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(3px)}}
+
+  .wordcard{
+    margin-top:12px; border-radius:26px; padding:14px; display:none; align-items:center; gap:12px;
+    background:linear-gradient(180deg,#fffdf4,#fff2d9); border:2px solid #fff; box-shadow:var(--shadow-soft);
+    animation:fadeUp .3s ease both;
+  }
+  .wordcard.show{display:flex}
+  .wordcard .emoji{font-size:44px; line-height:1}
+  .wordcard .wtxt{flex:1; min-width:0; text-align:left}
+  .wordcard .w1{font-family:var(--font-en); font-weight:800; font-size:22px; color:#7a4a10}
+  .wordcard .w2{font-size:13.5px; color:#8a6a3a}
+  .wordcard .wsay{border:0; width:46px;height:46px;border-radius:50%; background:#fff; font-size:21px; cursor:pointer; box-shadow:var(--shadow-soft)}
+
+  .jewelbox .jb-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px}
+  .jewelbox h3{margin:0; font-size:16px; font-weight:400; display:flex; align-items:center; gap:7px}
+  .jewelbox .hint{font-size:12px; color:#a48bb2}
+  .letters{display:grid; grid-template-columns:repeat(auto-fill, minmax(58px,1fr)); gap:8px}
+  .letter{
+    position:relative; border:0; border-radius:16px; padding:9px 4px 7px; cursor:pointer; background:#fff;
+    box-shadow:0 6px 14px -12px rgba(140,90,150,.9), inset 0 1px 0 #fff; font-family:var(--font-en);
+    display:flex; flex-direction:column; align-items:center; gap:1px; color:#b6a3c0; border:2px solid #fff;
+  }
+  .letter .up{font-size:19px; font-weight:800; line-height:1}
+  .letter .lo{font-size:12px; opacity:.75; line-height:1}
+  .letter.done{
+    background:linear-gradient(160deg,#fff4b8,#ffd76e 55%,#ffb84d); color:#7a4a00; border-color:#fff8dd;
+    box-shadow:0 8px 16px -10px rgba(220,150,20,.9), inset 0 1px 0 #fffbe8;
+  }
+  .letter.done .lo{opacity:.85}
+  .letter.done::after{content:'⭐'; position:absolute; right:-4px; top:-6px; font-size:13px; filter:drop-shadow(0 2px 2px rgba(160,110,0,.35))}
+  .letter:active{transform:scale(.94)}
+  .abc-note{font-size:12.5px; color:#a48bb2; margin-top:10px; line-height:1.45}
+
+  /* ---------- celebration ---------- */
+  .overlay{position:fixed; inset:0; z-index:60; display:none; place-items:center; padding:18px; background:rgba(80,40,90,.35); backdrop-filter:blur(6px)}
+  .overlay.show{display:grid}
+  .celebrate{
+    position:relative; width:min(440px,92vw); border-radius:34px; padding:26px 22px; text-align:center;
+    background:radial-gradient(120% 80% at 50% 0%,#fffdf6,#ffeff9 60%,#f2e9ff);
+    box-shadow:0 30px 60px -24px rgba(90,40,100,.7); border:3px solid #fff;
+    animation:pop .5s cubic-bezier(.2,1.35,.4,1);
+  }
+  .celebrate .big{font-size:58px; line-height:1; filter:drop-shadow(0 8px 12px rgba(230,160,40,.4))}
+  .celebrate h2{margin:10px 0 4px; font-weight:400; font-size:26px; color:#a12c68}
+  .celebrate p{margin:0 0 16px; font-size:15px; color:var(--ink-soft); line-height:1.5}
+  .confetti{position:fixed; inset:0; pointer-events:none; z-index:59; display:none; overflow:hidden}
+  .confetti.show{display:block}
+  .confetti i{position:absolute; top:-12vh; width:10px; height:16px; border-radius:3px; animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(118vh) rotate(540deg)}}
+
+  /* ---------- modal (parent) ---------- */
+  .modal{position:fixed; inset:0; z-index:70; display:none; background:rgba(60,30,70,.4); backdrop-filter:blur(5px); padding:16px; overflow:auto; -webkit-overflow-scrolling:touch}
+  .modal.show{display:block}
+  .sheet{
+    max-width:620px; margin:max(16px,4vh) auto 30px; background:#fffdfb; border-radius:30px; padding:20px;
+    box-shadow:0 30px 60px -24px rgba(70,30,80,.6); border:2px solid #fff; position:relative;
+  }
+  .sheet h2{margin:0 0 4px; font-size:21px; font-weight:400; display:flex; align-items:center; gap:9px}
+  .sheet .sub{margin:0 0 14px; font-size:13px; color:#a48bb2}
+  .sheet .close{position:absolute; right:14px; top:12px; border:0; background:#f5eef8; width:36px;height:36px;border-radius:50%; font-size:17px; color:#7d6887; cursor:pointer}
+  .gate{text-align:center; padding:14px 6px 6px}
+  .gate .q{font-family:var(--font-en); font-size:40px; font-weight:800; color:#8a5ad6; letter-spacing:.04em}
+  .gate input{
+    font-family:var(--font-en); font-size:26px; width:150px; text-align:center; padding:12px; margin-top:14px;
+    border-radius:18px; border:2px solid #e8dcf3; background:#fff; color:#4a2b4f; outline:none;
+  }
+  .gate input:focus{border-color:#c9a6ff; box-shadow:0 0 0 4px #f0e6ff}
+  .gate .err{color:#e0507f; font-size:13.5px; min-height:20px; margin-top:8px}
+  .tabs{display:flex; gap:6px; background:#f6f0fa; border-radius:999px; padding:5px; margin-bottom:16px}
+  .tabs button{flex:1; border:0; background:transparent; border-radius:999px; padding:10px 8px; font-family:var(--font-ko); font-size:14.5px; color:#7d6887; cursor:pointer}
+  .tabs button.on{background:#fff; color:#8a5ad6; box-shadow:0 6px 14px -10px rgba(120,70,150,.8)}
+  .pane{display:none} .pane.on{display:block}
+  .statgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:14px}
+  .stat{background:linear-gradient(180deg,#fff,#fbf5ff); border-radius:20px; padding:12px 10px; text-align:center; box-shadow:var(--shadow-soft); border:1px solid #fff}
+  .stat .v{font-family:var(--font-en); font-weight:800; font-size:24px; color:#c0498c; line-height:1.1}
+  .stat .k{font-size:11.5px; color:#a48bb2; margin-top:2px}
+  .stat.mint .v{color:#1d9e89}
+  .stat.gold .v{color:#c98a00}
+  .sect{font-size:13.5px; color:#8a7298; margin:16px 0 8px; display:flex; justify-content:space-between}
+  .miniletters{display:grid; grid-template-columns:repeat(13,1fr); gap:4px}
+  .miniletters i{aspect-ratio:1/1; border-radius:7px; background:#f3ecf8; display:grid; place-items:center; font-family:var(--font-en); font-style:normal; font-weight:800; font-size:11px; color:#bda9c9}
+  .miniletters i.done{background:linear-gradient(160deg,#ffe9a0,#ffc94d); color:#7a4a00}
+  .wordlist{display:flex; flex-wrap:wrap; gap:7px; min-height:30px}
+  .tag{background:#fff3d6; color:#8a5a00; border-radius:999px; padding:6px 12px; font-size:13.5px}
+  .tag.sent{background:#efe6ff; color:#6a4a9a; font-family:var(--font-en); font-weight:600; font-size:13.5px}
+  .empty{font-size:13px; color:#b5a3bf}
+  .week{display:flex; align-items:flex-end; gap:7px; height:74px; padding:6px 2px 0}
+  .week .col{flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; height:100%; justify-content:flex-end}
+  .week .col .barv{width:70%; border-radius:7px 7px 3px 3px; background:linear-gradient(180deg,#ffb2d4,#c9a6ff); min-height:3px}
+  .week .col .d{font-size:10.5px; color:#a48bb2}
+  .field{margin-bottom:12px}
+  .field label{display:block; font-size:13px; color:#8a7298; margin-bottom:6px}
+  .field input[type=password], .field input[type=text]{
+    width:100%; padding:13px 14px; border-radius:16px; border:2px solid #e8dcf3; background:#fff; font-size:15px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:#4a2b4f; outline:none;
+  }
+  .field input:focus{border-color:#c9a6ff; box-shadow:0 0 0 4px #f0e6ff}
+  .note{font-size:12.5px; color:#a48bb2; line-height:1.55; background:#faf5ff; border-radius:14px; padding:10px 12px}
+  .switchrow{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 2px}
+  .switchrow .t{font-size:14.5px}
+  .switchrow .d{font-size:12px; color:#a48bb2; margin-top:2px}
+  .switch{width:56px; height:32px; border-radius:999px; background:#e6dced; border:0; position:relative; cursor:pointer; transition:background .2s; flex:0 0 auto}
+  .switch::after{content:''; position:absolute; left:3px; top:3px; width:26px; height:26px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(80,40,90,.25); transition:transform .2s}
+  .switch.on{background:#b48cff}
+  .switch.on::after{transform:translateX(24px)}
+  .danger{background:#fff0f3; color:#c33b66; border:2px solid #ffd9e2}
+  .toast{
+    position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px);
+    background:rgba(75,53,86,.94); color:#fff; padding:12px 18px; border-radius:999px; font-size:14px; z-index:90;
+    opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; max-width:92vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .thinking{display:inline-flex; gap:4px; align-items:center}
+  .thinking i{width:6px;height:6px;border-radius:50%;background:#c9a6ff; animation:blink 1s infinite}
+  .thinking i:nth-child(2){animation-delay:.2s} .thinking i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,100%{opacity:.3; transform:translateY(0)} 50%{opacity:1; transform:translateY(-3px)}}
+
+  @media (max-aspect-ratio: 1/1){
+    .princess-holder{height:min(34vh,300px); min-height:200px}
+    .bubble .en{font-size:21px}
+  }
+  @media (max-width:420px){
+    .wrap{padding-left:10px; padding-right:10px}
+    .brand{font-size:17px}
+    .brand small{font-size:11px}
+    .mic{width:118px;height:118px;font-size:46px}
+    .bubble .en{font-size:19px}
+    .stage-foot{font-size:12px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="crown">👸</span>
+      <b>미미 공주 영어 놀이터<small>PRINCESS LUMI'S ENGLISH PLAYROOM</small></b>
+    </div>
+    <div class="top-actions">
+      <div class="star-badge" title="오늘 모은 별">⭐<span class="n" id="starCount">0</span></div>
+      <button class="gear" id="gearBtn" aria-label="엄마 모드 열기">⚙️</button>
+    </div>
+  </header>
+
+  <nav class="modeswitch" role="tablist" aria-label="놀이 선택">
+    <button id="tabTalk" class="on" role="tab" aria-selected="true"><span class="ico">💬</span>공주와 영어 수다</button>
+    <button id="tabAbc" role="tab" aria-selected="false"><span class="ico">🔤</span>공주 ABC 놀이</button>
+  </nav>
+
+  <!-- ================= TALK ================= -->
+  <section class="view on" id="viewTalk">
+    <div class="talkgrid">
+      <div>
+        <div class="stage idle" id="stage">
+          <div class="bubble" id="bubble">
+            <div class="bubble-tools">
+              <button class="mini-btn on" id="koToggle" aria-pressed="true">한글 💡</button>
+              <button class="mini-btn" id="replayBtn" aria-label="다시 듣기">🔁 다시 듣기</button>
+            </div>
+            <p class="en" id="bubbleEn">Hello! I'm Princess Lumi. Let's talk together!</p>
+            <p class="ko show" id="bubbleKo">안녕! 나는 루미 공주야. 같이 이야기하자!</p>
+          </div>
+          <div class="princess-holder">
+            <picture>
+              <source srcset="assets/princess-main.webp" type="image/webp">
+              <img id="princessImg" src="assets/princess-main.png" alt="루미 공주와 하얀 토끼">
+            </picture>
+          </div>
+          <div class="listen-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="stage-foot"><span class="dot" id="statusDot"></span><span id="statusText">공주님이 기다리고 있어요</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card">
+          <div class="timer-head">
+            <span class="label">오늘의 15분 수다</span>
+            <span class="clock" id="clock">15:00</span>
+          </div>
+          <div class="bar"><i id="timeBar"></i><div class="ticks"><b></b><b></b><b></b><b></b><b></b></div></div>
+          <div class="timer-sub">
+            <span id="minuteText">0분 했어요</span>
+            <span class="stars" id="starRow"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="mic-wrap">
+            <button class="mic" id="micBtn" aria-label="마이크 켜고 말하기">🎤<span class="lbl">말하기</span></button>
+            <div class="mic-caption" id="micCaption"><b>마이크</b>를 누르고 영어로 말해봐요</div>
+          </div>
+          <div class="row2" id="repeatRow" style="margin-top:6px">
+            <button class="btn mint big" id="doneSpeakBtn"><span class="ico">⭐</span>다 했어요!</button>
+            <button class="btn big" id="nextBtn"><span class="ico">➡️</span>다음 이야기</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chips-title">
+            <span>말하기 어려우면 눌러도 돼요</span>
+            <span class="helper">Tap a word 👆</span>
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABC ================= -->
+  <section class="view" id="viewAbc">
+    <div class="abc-head">
+      <div class="abc-title"><span class="ico">🔤</span>공주 ABC 놀이 <span style="font-size:12px;color:#a48bb2">대문자 · 소문자 짝꿍</span></div>
+      <div class="pillstat">💎 보석 <b id="abcCount">0</b> / 26</div>
+    </div>
+    <div class="abcgrid">
+      <div>
+        <div class="quest">
+          <span class="crowns c1">✨</span><span class="crowns c2">👑</span><span class="crowns c3">💖</span><span class="crowns c4">✨</span>
+          <div class="q-label" id="questLabel">이 글자의 <b>짝꿍</b>을 찾아줘!</div>
+          <div class="jewel" id="jewel"><span class="glyph" id="jewelGlyph">A</span></div>
+          <div class="choices" id="choices"></div>
+          <div class="wordcard" id="wordcard">
+            <span class="emoji" id="wcEmoji">🍎</span>
+            <div class="wtxt">
+              <div class="w1" id="wcWord">A is for apple!</div>
+              <div class="w2" id="wcKo">에이, 에이 이즈 포어 애플!</div>
+            </div>
+            <button class="wsay" id="wcSay" aria-label="다시 듣기">🔊</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <div class="row2">
+            <button class="btn gold big" id="abcAgainBtn"><span class="ico">🎲</span>한 문제 더!</button>
+            <button class="btn big" id="abcSayBtn"><span class="ico">🔊</span>알파벳 듣기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card jewelbox">
+        <div class="jb-head">
+          <h3>👑 공주님의 보석함</h3>
+          <span class="hint">익힌 글자는 ⭐</span>
+        </div>
+        <div class="letters" id="letters"></div>
+        <div class="abc-note">보석을 누르면 공주님이 글자와 단어를 읽어줘요. 짝꿍을 맞히면 보석이 반짝이며 저장돼요.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- celebration -->
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<div class="overlay" id="celebrateOverlay">
+  <div class="celebrate">
+    <div class="big">👑✨</div>
+    <h2>오늘의 영어 수다 완성!</h2>
+    <p id="celebrateText">15분 동안 공주님과 이야기했어요. 정말 멋져요!</p>
+    <button class="btn primary big" id="celebrateClose" style="width:100%">공주님 만세! 🎉</button>
+  </div>
+</div>
+
+<!-- parent modal -->
+<div class="modal" id="modal">
+  <div class="sheet">
+    <button class="close" id="modalClose" aria-label="닫기">✕</button>
+    <h2>👩 엄마 모드</h2>
+    <p class="sub">미미의 오늘 기록과 공주님 설정을 볼 수 있어요.</p>
+
+    <div id="gate">
+      <div class="gate">
+        <div class="q" id="gateQ">7 × 4 = ?</div>
+        <input id="gateInput" type="number" inputmode="numeric" enterkeyhint="done" placeholder="?" aria-label="답">
+        <div class="err" id="gateErr"></div>
+        <button class="btn primary big" id="gateBtn" style="width:100%">열기</button>
+      </div>
+    </div>
+
+    <div id="parentBody" style="display:none">
+      <div class="tabs">
+        <button class="on" data-pane="report">오늘의 리포트</button>
+        <button data-pane="ai">AI 대화</button>
+        <button data-pane="settings">설정</button>
+      </div>
+
+      <div class="pane on" id="pane-report">
+        <div class="statgrid">
+          <div class="stat"><div class="v" id="rMinutes">0분</div><div class="k">영어 수다 / 15분</div></div>
+          <div class="stat gold"><div class="v" id="rStars">0</div><div class="k">오늘 모은 별</div></div>
+          <div class="stat mint"><div class="v" id="rAbc">0/26</div><div class="k">알파벳 보석</div></div>
+        </div>
+        <div class="sect"><span>알파벳 대소문자 진도</span><span id="rAbcPct">0%</span></div>
+        <div class="miniletters" id="rLetters"></div>
+        <div class="sect"><span>오늘 말한 영어 단어</span><span id="rWordCount">0개</span></div>
+        <div class="wordlist" id="rWords"><span class="empty">아직 없어요</span></div>
+        <div class="sect"><span>오늘 연습한 문장</span><span id="rSentCount">0문장</span></div>
+        <div class="wordlist" id="rSents"><span class="empty">아직 없어요</span></div>
+        <div class="sect"><span>이번 주 별 모으기</span><span>최근 7일</span></div>
+        <div class="week" id="rWeek"></div>
+      </div>
+
+      <div class="pane" id="pane-ai">
+        <div class="switchrow">
+          <div><div class="t">진짜 AI 자유 대화 모드</div><div class="d" id="aiStateText">꺼져 있어요 · 무료 연습 모드로 놀아요</div></div>
+          <button class="switch" id="aiSwitch" aria-label="AI 대화 켜기"></button>
+        </div>
+        <div class="field">
+          <label for="apiKey">OpenAI API 키 (sk-...)</label>
+          <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+        </div>
+        <div class="row2" style="margin-bottom:12px">
+          <button class="btn primary" id="saveKeyBtn">키 저장하기</button>
+          <button class="btn" id="clearKeyBtn">키 지우기</button>
+        </div>
+        <div class="note">
+          키는 이 기기 브라우저에만 저장되고(localStorage) 앱 코드에는 들어가지 않아요. 대화할 때만 OpenAI로 바로 전송돼요.<br>
+          AI 모드에서는 공주님이 미미의 말에 자유롭게 대답하고, 짧은 문장으로 다시 말해줘요. 음성은 OpenAI TTS로 들려주고, 마이크는 가능한 기기에서 Whisper로 알아들어요.<br>
+          키가 없거나 오류가 나면 자동으로 무료 연습 모드로 돌아가요.
+        </div>
+        <div class="sect"><span>모드 상태</span><span id="aiModeBadge">무료 연습 모드</span></div>
+      </div>
+
+      <div class="pane" id="pane-settings">
+        <div class="switchrow">
+          <div><div class="t">말하는 속도</div><div class="d">공주님이 조금 느리게 말해요</div></div>
+          <div style="display:flex;gap:6px">
+            <button class="mini-btn" data-rate="0.78">느리게</button>
+            <button class="mini-btn on" data-rate="0.9">보통</button>
+          </div>
+        </div>
+        <div class="switchrow">
+          <div><div class="t">한글 힌트</div><div class="d">말풍선 아래에 한국어 뜻을 보여줘요</div></div>
+          <button class="switch" id="koSwitch"></button>
+        </div>
+        <div class="sect"><span>기록 지우기</span><span>되돌릴 수 없어요</span></div>
+        <button class="btn danger" id="resetTodayBtn" style="width:100%;margin-bottom:9px">오늘 기록만 지우기</button>
+        <button class="btn danger" id="resetAbcBtn" style="width:100%;margin-bottom:9px">알파벳 진도 지우기</button>
+        <button class="btn danger" id="resetAllBtn" style="width:100%">전부 지우기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   Princess Lumi's English Playroom
+   - Free practice mode: Web Speech API + word chips (works offline-ish)
+   - AI mode: OpenAI chat + TTS + Whisper (key stays in localStorage)
+   - ABC mode: upper/lowercase matching, phonics words, jewel progress
+   ===================================================================== */
+(function(){
+'use strict';
+
+const $ = id => document.getElementById(id);
+const KEY = 'pe_v1';
+const KEY_API = 'pe_api_key';
+const MIN_PER_DAY = 15;
+const TODAY = (() => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+})();
+
+/* ---------------- state ---------------- */
+function blankDay(){
+  return { elapsed:0, stars:0, words:[], sentences:[], abc:{}, celebrated:false };
+}
+function defaultState(){
+  return { date:TODAY, elapsed:0, stars:0, words:[], sentences:[], abc:{},
+           celebrated:false, koHint:true, rate:0.9, aiEnabled:false, history:{}, rounds:0 };
+}
+let S = load();
+
+function load(){
+  let s;
+  try{ s = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){ s = null; }
+  if(!s || typeof s !== 'object') s = defaultState();
+  s = Object.assign(defaultState(), s);
+  s.abc = s.abc && typeof s.abc === 'object' ? s.abc : {};
+  s.history = s.history && typeof s.history === 'object' ? s.history : {};
+  s.words = Array.isArray(s.words) ? s.words : [];
+  s.sentences = Array.isArray(s.sentences) ? s.sentences : [];
+  if(s.date !== TODAY) rollover(s);
+  return s;
+}
+function rollover(s){
+  const prev = s.history[s.date];
+  const sum = { minutes: Math.round((s.elapsed||0)/60), stars: s.stars||0, abc: Object.keys(s.abc||{}).length };
+  if(s.date && (sum.minutes > 0 || sum.stars > 0)){
+    s.history[s.date] = Object.assign({}, prev || {}, sum);
+  }
+  s.date = TODAY; s.elapsed = 0; s.stars = 0; s.words = []; s.sentences = []; s.celebrated = false;
+}
+let saveTimer = null;
+function save(now){
+  if(now){
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+    return;
+  }
+  if(saveTimer) return;
+  saveTimer = setTimeout(()=>{ saveTimer = null; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 1200);
+}
+
+/* ---------------- helpers ---------------- */
+function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function pad(n){ return String(n).padStart(2,'0'); }
+function fmtClock(sec){ sec = Math.max(0, Math.ceil(sec)); return pad(Math.floor(sec/60)) + ':' + pad(sec%60); }
+let toastT = null;
+function toast(msg){
+  const el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(()=> el.classList.remove('show'), 2600);
+}
+function shuffle(a){ const r = a.slice(); for(let i=r.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return r; }
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+/* ---------------- sound ---------------- */
+const Voice = {
+  ready:false,
+  init(){
+    if(!('speechSynthesis' in window)) return;
+    const load = ()=>{ this.ready = true; };
+    load();
+    window.speechSynthesis.onvoiceschanged = load;
+  },
+  pick(){
+    if(!('speechSynthesis' in window)) return null;
+    const vs = window.speechSynthesis.getVoices() || [];
+    if(!vs.length) return null;
+    const prefer = ['Samantha','Karen','Google US English','Ava','Allison','Susan','Zira','Google UK English Female','Microsoft Aria'];
+    for(const name of prefer){
+      const v = vs.find(v => v.name && v.name.indexOf(name) !== -1);
+      if(v) return v;
+    }
+    const en = vs.find(v => /^en(-|_)/i.test(v.lang || ''));
+    return en || vs[0];
+  },
+  _audio:null,
+  stop(){
+    try{ window.speechSynthesis && window.speechSynthesis.cancel(); }catch(e){}
+    if(this._audio){ try{ this._audio.pause(); }catch(e){} this._audio = null; }
+  },
+  say(text, opts){
+    opts = opts || {};
+    this.stop();
+    return new Promise(resolve => {
+      if(!('speechSynthesis' in window) || !text){ resolve(); return; }
+      const u = new SpeechSynthesisUtterance(text);
+      const v = this.pick();
+      if(v && /^en/i.test(v.lang || 'en')) u.voice = v;
+      u.lang = 'en-US';
+      u.rate = opts.rate || S.rate || 0.9;
+      u.pitch = opts.pitch || 1.15;
+      u.volume = 1;
+      let done = false;
+      const finish = ()=>{ if(done) return; done = true; resolve(); };
+      u.onend = finish; u.onerror = finish;
+      setTimeout(finish, Math.min(16000, 1400 + text.length * 130));
+      try{ window.speechSynthesis.speak(u); }catch(e){ finish(); }
+    });
+  },
+  async sayKo(text){
+    if(!('speechSynthesis' in window) || !text) return;
+    try{
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 0.98; u.pitch = 1.1;
+      const ko = (window.speechSynthesis.getVoices()||[]).find(v => /^ko/i.test(v.lang||''));
+      if(ko) u.voice = ko;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+};
+
+/* AI TTS (OpenAI) with speechSynthesis fallback */
+function getKey(){
+  try{ return localStorage.getItem(KEY_API) || ''; }catch(e){ return ''; }
+}
+function aiOn(){ return !!(S.aiEnabled && getKey()); }
+async function speakOpenAI(text, rate){
+  const key = getKey();
+  if(!aiOn() || !key) return false;
+  try{
+    const res = await fetch('https://api.openai.com/v1/audio/speech', {
+      method:'POST',
+      headers:{ 'Authorization':'Bearer ' + key, 'Content-Type':'application/json' },
+      body: JSON.stringify({ model:'tts-1', voice:'nova', input:text, speed: rate || 0.92, response_format:'mp3' })
+    });
+    if(!res.ok) return false;
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    Voice.stop();
+    await new Promise(resolve => {
+      const a = new Audio(url);
+      Voice._audio = a;
+      a.onended = a.onerror = ()=>{ URL.revokeObjectURL(url); resolve(); };
+      const p = a.play();
+      if(p && p.catch) p.catch(()=>resolve());
+      setTimeout(resolve, Math.min(20000, 1500 + text.length * 140));
+    });
+    return true;
+  }catch(e){ return false; }
+}
+async function speak(text, opts){
+  opts = opts || {};
+  if(aiOn() && !opts.forceLocal){
+    const ok = await speakOpenAI(text, opts.rate);
+    if(ok) return;
+  }
+  await Voice.say(text, opts);
+}
+function speakWithKo(en, ko){
+  speak(en);
+  if(S.koHint && ko) setTimeout(()=> Voice.sayKo(ko), 220);
+}
+
+/* ---------------- visuals ---------------- */
+const stage = $('stage');
+function setStage(mode, statusText){
+  stage.className = 'stage ' + mode;
+  if(statusText) $('statusText').textContent = statusText;
+}
+function setBubble(en, ko, highlight){
+  let html = esc(en);
+  if(highlight){
+    const safe = esc(highlight);
+    if(html.indexOf(safe) !== -1) html = html.replace(safe, '<span class="hl">' + safe + '</span>');
+  }
+  $('bubbleEn').innerHTML = html;
+  $('bubbleKo').textContent = ko || '';
+  $('bubbleKo').classList.toggle('show', !!(S.koHint && ko));
+}
+let lastSpoken = { en:'Hello! I\'m Princess Lumi. Let\'s talk together!', ko:'안녕! 나는 루미 공주야. 같이 이야기하자!' };
+function rememberSpeech(en, ko){ lastSpoken = { en:en, ko:ko }; }
+
+/* ---------------- timer / stars ---------------- */
+function starTarget(){ return 8; }
+function updateTimerUI(){
+  const elapsed = Math.min(S.elapsed, MIN_PER_DAY*60);
+  const left = MIN_PER_DAY*60 - elapsed;
+  $('clock').textContent = fmtClock(left);
+  $('timeBar').style.width = Math.min(100, (elapsed/(MIN_PER_DAY*60))*100) + '%';
+  const mins = Math.floor(elapsed/60);
+  $('minuteText').textContent = mins === 0 ? '이제 시작해요!' : mins + '분 했어요 · ' + Math.max(0, MIN_PER_DAY-mins) + '분 남았어요';
+  const row = $('starRow');
+  const need = starTarget();
+  while(row.children.length < need) row.appendChild(document.createElement('span')).textContent = '⭐';
+  for(let i=0;i<row.children.length;i++){
+    row.children[i].textContent = '⭐';
+    row.children[i].classList.toggle('on', i < S.stars);
+  }
+  $('starCount').textContent = S.stars;
+}
+function addStar(n){
+  S.stars = (S.stars || 0) + (n || 1);
+  save(); updateTimerUI();
+  if(!S.celebrated && S.elapsed >= MIN_PER_DAY*60) celebrate();
+}
+let tickHandle = null;
+function startTicker(){
+  if(tickHandle) return;
+  tickHandle = setInterval(()=>{
+    if(document.hidden) return;
+    if(currentView !== 'talk') return;
+    if(S.elapsed < MIN_PER_DAY*60 + 120){ S.elapsed++; updateTimerUI(); if(S.elapsed % 15 === 0) save(); }
+    if(!S.celebrated && S.elapsed >= MIN_PER_DAY*60) celebrate();
+    if(S.elapsed % 60 === 0 && S.elapsed > 0 && S.elapsed < MIN_PER_DAY*60) save(true);
+  }, 1000);
+}
+function celebrate(){
+  S.celebrated = true; save(true);
+  $('celebrateText').textContent = '15분 동안 공주님과 이야기했어요! 오늘 모은 별 ' + S.stars + '개 ⭐';
+  $('celebrateOverlay').classList.add('show');
+  confetti();
+  const hadKo = S.koHint;
+  speak('Hooray! You did it! You are a wonderful princess! I am so proud of you!', {forceLocal:false});
+  if(hadKo) setTimeout(()=> Voice.sayKo('와! 해냈구나! 정말 멋진 공주님이야!'), 400);
+}
+function confetti(){
+  const box = $('confetti'); box.innerHTML = '';
+  box.classList.add('show');
+  const colors = ['#ff9ac8','#ffc94d','#b9a4ff','#7fe0cf','#ff7f9f','#ffe08a'];
+  for(let i=0;i<70;i++){
+    const s = document.createElement('i');
+    s.style.left = (Math.random()*100) + 'vw';
+    s.style.background = colors[i % colors.length];
+    s.style.animationDuration = (2.2 + Math.random()*1.8) + 's';
+    s.style.animationDelay = (Math.random()*0.8) + 's';
+    s.style.transform = 'rotate(' + Math.random()*360 + 'deg)';
+    if(Math.random() > .7){ s.style.borderRadius = '50%'; s.style.width = '8px'; s.style.height = '8px'; }
+    box.appendChild(s);
+  }
+  setTimeout(()=>{ box.classList.remove('show'); box.innerHTML = ''; }, 4600);
+}
+
+/* =====================================================================
+   TALK CONTENT
+   ===================================================================== */
+const THEMES = [
+  { id:'princess', name:'공주님', emoji:'👸', turns:[
+    { q:"Hello! Do you like princesses?", ko:"안녕! 공주님 좋아해?", chips:[
+      { w:'Yes!', ko:'응!', s:"Yes, I love princesses!", e:'👸' },
+      { w:'Pretty', ko:'예뻐', s:"You are so pretty!", e:'💖' },
+      { w:'Crown', ko:'왕관', s:"I like your crown.", e:'👑' } ] },
+    { q:"What color is your dress today?", ko:"오늘 드레스는 무슨 색이야?", chips:[
+      { w:'Pink', ko:'분홍', s:"My dress is pink.", e:'💗' },
+      { w:'Purple', ko:'보라', s:"My dress is purple.", e:'💜' },
+      { w:'Sparkly', ko:'반짝반짝', s:"My dress is sparkly!", e:'✨' } ] }
+  ]},
+  { id:'bunny', name:'토끼와 동물', emoji:'🐰', turns:[
+    { q:"Do you have a bunny friend?", ko:"토끼 친구 있어?", chips:[
+      { w:'Bunny', ko:'토끼', s:"I love my bunny!", e:'🐰' },
+      { w:'Soft', ko:'보들보들', s:"My bunny is so soft.", e:'☁️' },
+      { w:'Hop', ko:'깡총', s:"Look! I can hop!", e:'🐇' } ] },
+    { q:"What does a cat say?", ko:"고양이는 뭐라고 할까?", chips:[
+      { w:'Meow', ko:'야옹', s:"The cat says meow!", e:'🐱' },
+      { w:'Dog', ko:'강아지', s:"I like little dogs.", e:'🐶' },
+      { w:'Duck', ko:'오리', s:"The duck says quack!", e:'🦆' } ] }
+  ]},
+  { id:'colors', name:'좋아하는 색', emoji:'🌈', turns:[
+    { q:"What is your favorite color?", ko:"제일 좋아하는 색은 뭐야?", chips:[
+      { w:'Pink', ko:'분홍', s:"My favorite color is pink.", e:'💗' },
+      { w:'Purple', ko:'보라', s:"I like purple too!", e:'💜' },
+      { w:'Rainbow', ko:'무지개', s:"I love rainbows!", e:'🌈' } ] },
+    { q:"Can you find something blue?", ko:"파란색 뭐가 있을까?", chips:[
+      { w:'Sky', ko:'하늘', s:"The sky is blue.", e:'🌤️' },
+      { w:'Sea', ko:'바다', s:"The sea is blue.", e:'🌊' },
+      { w:'Blue', ko:'파랑', s:"Blue is so pretty!", e:'💙' } ] }
+  ]},
+  { id:'food', name:'맛있는 음식', emoji:'🍦', turns:[
+    { q:"What is your favorite food?", ko:"제일 좋아하는 음식은 뭐야?", chips:[
+      { w:'Ice cream', ko:'아이스크림', s:"I love ice cream!", e:'🍦' },
+      { w:'Pizza', ko:'피자', s:"I want some pizza.", e:'🍕' },
+      { w:'Grapes', ko:'포도', s:"Grapes are so sweet.", e:'🍇' } ] },
+    { q:"Do you want some cake?", ko:"케이크 먹고 싶어?", chips:[
+      { w:'Yes, cake', ko:'응, 케이크', s:"Yes, I want cake!", e:'🍰' },
+      { w:'Yummy', ko:'맛있어', s:"The cake is yummy!", e:'😋' },
+      { w:'No, thanks', ko:'괜찮아', s:"No, thank you!", e:'🙅‍♀️' } ] }
+  ]},
+  { id:'family', name:'우리 가족', emoji:'👨‍👩‍👧', turns:[
+    { q:"Who do you love the most?", ko:"누구를 제일 사랑해?", chips:[
+      { w:'Mommy', ko:'엄마', s:"I love my mommy!", e:'💗' },
+      { w:'Daddy', ko:'아빠', s:"I love my daddy!", e:'💙' },
+      { w:'Grandma', ko:'할머니', s:"I love my grandma!", e:'🌷' } ] },
+    { q:"What do you do with Mommy?", ko:"엄마랑 뭐 해?", chips:[
+      { w:'Play', ko:'놀아', s:"I play with my mommy.", e:'🧸' },
+      { w:'Read', ko:'책 읽어', s:"We read books together.", e:'📚' },
+      { w:'Hug', ko:'안아줘', s:"Mommy gives me a hug.", e:'🤗' } ] }
+  ]},
+  { id:'toys', name:'장난감', emoji:'🧸', turns:[
+    { q:"What is your favorite toy?", ko:"제일 좋아하는 장난감은 뭐야?", chips:[
+      { w:'Doll', ko:'인형', s:"I love my doll!", e:'🪆' },
+      { w:'Blocks', ko:'블록', s:"I build with blocks.", e:'🧱' },
+      { w:'Balloon', ko:'풍선', s:"My balloon is pink!", e:'🎈' } ] },
+    { q:"Can you share your toy?", ko:"장난감 같이 나눌 수 있어?", chips:[
+      { w:'Yes', ko:'응', s:"Yes, let's share!", e:'🤝' },
+      { w:'Here you go', ko:'여기 있어', s:"Here you go, friend!", e:'🎁' },
+      { w:'Thank you', ko:'고마워', s:"Thank you for sharing!", e:'💝' } ] }
+  ]},
+  { id:'feelings', name:'기분', emoji:'😊', turns:[
+    { q:"How are you today?", ko:"오늘 기분 어때?", chips:[
+      { w:'Happy', ko:'행복해', s:"I am so happy!", e:'😊' },
+      { w:'Excited', ko:'신나', s:"I am very excited!", e:'🤩' },
+      { w:'Sleepy', ko:'졸려', s:"I am a little sleepy.", e:'😴' } ] },
+    { q:"What makes you happy?", ko:"언제 제일 기뻐?", chips:[
+      { w:'Bunnies', ko:'토끼', s:"Bunnies make me happy!", e:'🐰' },
+      { w:'Candy', ko:'사탕', s:"Candy makes me happy!", e:'🍬' },
+      { w:'Mommy', ko:'엄마', s:"Mommy makes me happy!", e:'💖' } ] }
+  ]},
+  { id:'weather', name:'날씨', emoji:'☀️', turns:[
+    { q:"How is the weather today?", ko:"오늘 날씨 어때?", chips:[
+      { w:'Sunny', ko:'맑아', s:"It is sunny today!", e:'☀️' },
+      { w:'Rainy', ko:'비 와', s:"It is rainy today.", e:'🌧️' },
+      { w:'Cold', ko:'추워', s:"It is so cold!", e:'❄️' } ] },
+    { q:"Do you like the snow?", ko:"눈 좋아해?", chips:[
+      { w:'Yes, snow', ko:'응, 눈', s:"Yes, I love snow!", e:'⛄' },
+      { w:'Snowman', ko:'눈사람', s:"Let's make a snowman!", e:'☃️' },
+      { w:'Warm coat', ko:'따뜻한 코트', s:"I wear a warm coat.", e:'🧥' } ] }
+  ]},
+  { id:'kindergarten', name:'유치원', emoji:'🎒', turns:[
+    { q:"Are you excited for kindergarten?", ko:"유치원 가서 신나?", chips:[
+      { w:'Yes', ko:'응!', s:"Yes, I am excited!", e:'🎒' },
+      { w:'Friends', ko:'친구들', s:"I want new friends.", e:'👭' },
+      { w:'Teacher', ko:'선생님', s:"My teacher is so kind.", e:'🍎' } ] },
+    { q:"What do you say to your teacher?", ko:"선생님께 뭐라고 할까?", chips:[
+      { w:'Hello', ko:'안녕하세요', s:"Hello, teacher!", e:'🙋‍♀️' },
+      { w:'Thank you', ko:'고마워요', s:"Thank you, teacher.", e:'💐' },
+      { w:'Goodbye', ko:'안녕히 계세요', s:"Goodbye, see you tomorrow!", e:'👋' } ] }
+  ]},
+  { id:'magic', name:'마법', emoji:'✨', turns:[
+    { q:"If you had magic, what would you do?", ko:"마법이 있다면 뭐 할래?", chips:[
+      { w:'Fly', ko:'날아', s:"I want to fly high!", e:'🦋' },
+      { w:'Stars', ko:'별', s:"I make sparkly stars!", e:'✨' },
+      { w:'Bunny', ko:'토끼', s:"Abracadabra! A bunny!", e:'🐰' } ] },
+    { q:"Can you say the magic words?", ko:"마법 주문 말해볼까?", chips:[
+      { w:'Abracadabra', ko:'아브라카다브라', s:"Abracadabra, sparkle now!", e:'🪄' },
+      { w:'Please', ko:'제발', s:"Magic, please help me!", e:'🌟' },
+      { w:'Wow', ko:'와', s:"Wow, it is magic!", e:'🎇' } ] }
+  ]},
+  { id:'body', name:'내 몸', emoji:'🙌', turns:[
+    { q:"Can you clap your hands?", ko:"손뼉 칠 수 있어?", chips:[
+      { w:'Clap', ko:'짝짝', s:"I clap my hands!", e:'👏' },
+      { w:'Jump', ko:'점프', s:"I can jump high!", e:'🦘' },
+      { w:'Wave', ko:'손 흔들기', s:"I wave my hand!", e:'👋' } ] },
+    { q:"How many fingers do you have?", ko:"손가락 몇 개야?", chips:[
+      { w:'Five', ko:'다섯', s:"I have five fingers!", e:'✋' },
+      { w:'Ten', ko:'열', s:"I have ten fingers!", e:'🙌' },
+      { w:'Two hands', ko:'두 손', s:"I have two hands.", e:'🤲' } ] }
+  ]},
+  { id:'sea', name:'바다와 여름', emoji:'🐠', turns:[
+    { q:"Do you like the sea?", ko:"바다 좋아해?", chips:[
+      { w:'Sea', ko:'바다', s:"I love the sea!", e:'🌊' },
+      { w:'Fish', ko:'물고기', s:"Look at the little fish!", e:'🐠' },
+      { w:'Swim', ko:'수영', s:"I can swim fast!", e:'🏊‍♀️' } ] },
+    { q:"What can you see at the beach?", ko:"바다에서 뭐가 보여?", chips:[
+      { w:'Shell', ko:'조개', s:"I found a pink shell!", e:'🐚' },
+      { w:'Sand', ko:'모래', s:"The sand is warm.", e:'🏖️' },
+      { w:'Crab', ko:'게', s:"A little crab is walking!", e:'🦀' } ] }
+  ]}
+];
+
+const PRAISE = ["Yay! Great job!", "Wonderful!", "You are so smart!", "Ooh, lovely!", "Perfect! Well done!", "That's wonderful, princess!"];
+const PRAISE_KO = ["와, 잘했어!", "정말 멋져!", "우와, 최고야!", "좋아!", "완벽해!", "정말 잘했어!"];
+const RECAST_LEAD = ["Can you say: ", "Let's say it together: ", "Now you say: ", "Try this: "];
+
+/* conversation state */
+let talk = { mode:'ask', turn:null, theme:null, chip:null, awaiting:false, started:false };
+let currentView = 'talk';
+let themeOrder = [];
+let turnCount = 0;
+
+function nextTheme(){
+  if(!themeOrder.length) themeOrder = shuffle(THEMES.map((t,i)=>i));
+  const idx = themeOrder.pop();
+  return THEMES[idx];
+}
+function pickTurn(theme){
+  const t = theme.turns[Math.floor(Math.random()*theme.turns.length)];
+  return t;
+}
+function renderChips(chips, hint){
+  const box = $('chips');
+  box.innerHTML = '';
+  (chips || []).forEach((c, i)=>{
+    const b = document.createElement('button');
+    b.className = 'chip' + (i===0 ? ' hot' : '');
+    b.innerHTML = '<span class="em">' + esc(c.e || '💬') + '</span>' + esc(c.w) + (S.koHint && c.ko ? '<span class="ko">' + esc(c.ko) + '</span>' : '');
+    b.addEventListener('click', ()=> onChip(c));
+    box.appendChild(b);
+  });
+  if(!chips || !chips.length){
+    const b = document.createElement('button');
+    b.className = 'chip hot';
+    b.innerHTML = '<span class="em">💬</span>Yes!';
+    b.addEventListener('click', ()=> onChip({ w:'Yes', ko:'응', s:"Yes, I like it!", e:'💬' }));
+    box.appendChild(b);
+  }
+}
+function startTalk(){
+  if(talk.started) return;
+  talk.started = true;
+  $('micCaption').innerHTML = '<b>마이크</b>를 누르고 영어로 말해봐요';
+  askNext(true);
+}
+function askNext(greeting){
+  talk.mode = 'ask'; talk.chip = null; talk.awaiting = false;
+  const theme = nextTheme();
+  const turn = pickTurn(theme);
+  talk.theme = theme; talk.turn = turn;
+  const en = greeting ? "Hello! I'm Princess Lumi. " + turn.q : turn.q;
+  const ko = greeting ? "안녕! 나는 루미 공주야. " + turn.ko : turn.ko;
+  setBubble(en, ko);
+  rememberSpeech(en, ko);
+  setStage('speaking', '공주님이 이야기하고 있어요');
+  setMicLabel('말하기');
+  $('micCaption').innerHTML = '<b>마이크</b>를 누르고 영어로 말해봐요';
+  renderChips(turn.chips);
+  const finish = ()=> setStage('idle', '공주님이 기다리고 있어요');
+  (async ()=>{
+    if(S.koHint){
+      await speak(en, {rate: 0.86});
+      setTimeout(()=> Voice.sayKo(ko), 160);
+    } else {
+      await speak(en, {rate: 0.86});
+    }
+    finish();
+  })();
+}
+function onChip(c){
+  talk.chip = c;
+  recordWord(c.w);
+  respondTo(c.s, c.w, c.ko);
+}
+function respondTo(target, saidWord, saidKo){
+  // Princess praises, then recasts a short sentence to repeat.
+  const praise = pick(PRAISE); const praiseKo = pick(PRAISE_KO);
+  const lead = pick(RECAST_LEAD);
+  const en = praise + ' ' + lead + target;
+  const ko = praiseKo + ' 따라 말해봐: ' + target;
+  setBubble(en, ko, target);
+  rememberSpeech(en, ko);
+  talk.mode = 'repeat'; talk.target = target;
+  setStage('speaking', '공주님이 다시 말해줘요');
+  setMicLabel('따라 말하기');
+  $('micCaption').innerHTML = '공주님을 <b>따라 말하고</b> ⭐를 받아요';
+  renderChips([
+    { w:'다 했어요', ko:'따라 말했어요', s:target, e:'⭐' },
+    { w:'다시 듣기', ko:'한 번 더', s:target, e:'🔁' }
+  ]);
+  (async ()=>{
+    await speak(en, {rate: 0.86});
+    if(S.koHint) setTimeout(()=> Voice.sayKo(ko), 120);
+    setStage('idle', '미미 차례예요! 따라 말해봐요');
+  })();
+  if(saidWord) recordSentence(target);
+}
+function repeatSuccess(){
+  if(talk.mode !== 'repeat'){ askNext(false); return; }
+  addStar(1);
+  confetti();
+  const praise = pick(["Wonderful! You said it!", "Yay! Perfect sentence!", "Amazing! I'm so proud!", "You sound like a princess!"]);
+  const ko = "정말 잘했어! 별 하나 받았어 ⭐";
+  setBubble(praise, ko);
+  rememberSpeech(praise, ko);
+  setStage('speaking', '별을 받았어요! ⭐');
+  speakWithKo(praise, ko);
+  setMicLabel('말하기');
+  $('micCaption').innerHTML = '<b>마이크</b>를 누르고 영어로 말해봐요';
+  talk.mode = 'ask';
+  turnCount++;
+  setTimeout(()=>{ if(talk.mode === 'ask') { setStage('idle','다음 이야기를 준비해요'); } }, 1200);
+  setTimeout(()=> askNext(false), 2600);
+  updateTimerUI();
+}
+function recordWord(w){
+  if(!w) return;
+  const clean = String(w).replace(/[!?.,]/g,'').trim();
+  if(!clean) return;
+  if(S.words.indexOf(clean) === -1) S.words.push(clean);
+  save();
+}
+function recordSentence(s){
+  if(!s) return;
+  if(S.sentences.indexOf(s) === -1) S.sentences.push(s);
+  save();
+}
+
+/* ---------------- speech recognition ---------------- */
+const SRClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let sr = null, srBusy = false, mediaRecorder = null, chunks = [];
+
+function setMicLabel(txt){ const l = $('micBtn').querySelector('.lbl'); if(l) l.textContent = txt; }
+function micListening(on){
+  $('micBtn').classList.toggle('listening', !!on);
+  if(on) setStage('listening', '미미 목소리를 듣고 있어요...');
+}
+async function onMic(){
+  if(srBusy) return;
+  if(talk.mode === 'repeat' || talk.mode === 'ask'){
+    // ok
+  }
+  // 1) Whisper path (AI mode, no Web Speech available)
+  if(!SRClass && aiOn()){
+    return recordWhisper();
+  }
+  // 2) Web Speech path
+  if(SRClass){
+    return recognizeOnce();
+  }
+  toast('이 브라우저는 마이크 인식을 지원하지 않아요. 단어 카드를 눌러도 돼요!');
+  $('micCaption').innerHTML = '단어 카드를 눌러도 <b>똑같이</b> 놀 수 있어요 👇';
+}
+function recognizeOnce(){
+  try{
+    sr = new SRClass();
+  }catch(e){ toast('마이크를 켤 수 없어요. 단어 카드를 눌러주세요!'); return; }
+  sr.lang = 'en-US';
+  sr.interimResults = false;
+  sr.maxAlternatives = 1;
+  sr.continuous = false;
+  srBusy = true; micListening(true);
+  let got = false;
+  const stopAll = ()=>{ srBusy = false; micListening(false); try{ sr.stop(); }catch(e){} };
+  sr.onresult = ev => {
+    got = true;
+    const text = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript || '').trim();
+    stopAll();
+    handleHeard(text);
+  };
+  sr.onerror = ev => {
+    stopAll();
+    if(ev.error === 'not-allowed' || ev.error === 'service-not-allowed'){
+      toast('마이크를 허용해 주세요. 또는 단어 카드를 눌러도 돼요!');
+    } else if(ev.error === 'no-speech'){
+      toast('잘 못 들었어요. 한 번 더 말해볼까요?');
+    } else {
+      toast('마이크가 잠깐 쉬었어요. 단어 카드를 눌러도 돼요!');
+    }
+    setStage('idle', '공주님이 기다리고 있어요');
+  };
+  sr.onend = ()=>{ if(!got){ srBusy = false; micListening(false); } };
+  try{ sr.start(); }catch(e){ srBusy = false; micListening(false); }
+}
+async function recordWhisper(){
+  const key = getKey();
+  if(!key) return;
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    chunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+    srBusy = true; micListening(true);
+    mediaRecorder.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+    mediaRecorder.onstop = async ()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      srBusy = false; micListening(false);
+      if(!chunks.length) return;
+      const blob = new Blob(chunks, { type: chunks[0].type || 'audio/webm' });
+      toast('공주님이 듣고 있어요...');
+      try{
+        const fd = new FormData();
+        fd.append('file', blob, 'speech.webm');
+        fd.append('model', 'whisper-1');
+        fd.append('language', 'en');
+        const res = await fetch('https://api.openai.com/v1/audio/transcriptions', {
+          method:'POST', headers:{ 'Authorization':'Bearer ' + key }, body: fd
+        });
+        if(!res.ok){ toast('목소리를 못 알아들었어요. 단어 카드를 눌러도 돼요!'); return; }
+        const data = await res.json();
+        handleHeard((data.text || '').trim());
+      }catch(e){ toast('인터넷이 잠깐 끊겼어요. 단어 카드를 눌러도 돼요!'); }
+    };
+    mediaRecorder.start();
+    setTimeout(()=>{ try{ if(mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop(); }catch(e){} }, 6000);
+  }catch(e){
+    toast('마이크를 허용해 주세요. 단어 카드를 눌러도 돼요!');
+    srBusy = false; micListening(false);
+  }
+}
+function handleHeard(text){
+  if(!text){ toast('잘 못 들었어요. 한 번 더!'); return; }
+  if(talk.mode === 'repeat'){
+    // any attempt earns a star; check it's not empty
+    recordWord(talk.target || text);
+    repeatSuccess();
+    return;
+  }
+  recordWord(firstEnglishWord(text));
+  if(aiOn()){ aiTurn(text); return; }
+  const chip = matchChip(text);
+  if(chip){ respondTo(chip.s, chip.w, chip.ko); }
+  else {
+    const w = firstEnglishWord(text) || text;
+    const sentence = "I like " + w + "!";
+    respondTo(sentence, w, '');
+  }
+}
+function firstEnglishWord(text){
+  const m = String(text).match(/[A-Za-z][A-Za-z'\-]*/);
+  return m ? m[0] : '';
+}
+function matchChip(text){
+  const t = String(text).toLowerCase();
+  const turn = talk.turn;
+  if(!turn || !turn.chips) return null;
+  // exact word first
+  for(const c of turn.chips){
+    const w = c.w.toLowerCase().replace(/[!?.,]/g,'');
+    if(w && t.indexOf(w) !== -1) return c;
+  }
+  // Korean match
+  for(const c of turn.chips){
+    if(c.ko && text.indexOf(c.ko) !== -1) return c;
+  }
+  // loose keyword
+  const keys = { 'pink':['pink','분홍'], 'bunny':['bunny','rabbit','토끼','hop'], 'happy':['happy','행복'], 'mommy':['mommy','mom','엄마'] };
+  for(const k in keys){
+    if(keys[k].some(x => t.indexOf(x) !== -1)){
+      const c = turn.chips.find(c => c.w.toLowerCase().indexOf(k.split(' ')[0]) !== -1);
+      if(c) return c;
+    }
+  }
+  return null;
+}
+
+/* ---------------- AI mode ---------------- */
+let aiHistory = [];
+const SYS_PROMPT = [
+  "You are Princess Lumi, a warm, cheerful fairy-tale princess who teaches English to a 4-year-old Korean girl named Mimi.",
+  "She understands simple English and answers with single words or short phrases, sometimes mixing Korean.",
+  "Rules: speak in very short, simple English (1-2 short sentences, at most 6-8 words each). Be delighted by everything she says.",
+  "Always accept her answer, then gently recast it into ONE short natural sentence of 3-5 words for her to repeat (for example: 'I like bunnies!').",
+  "Ask at most one tiny follow-up question per turn. Never use difficult words, never lecture, never mention being an AI.",
+  "Stay in princess/bunny/fairy-tale world (princesses, bunnies, rainbows, stars, tea parties).",
+  "Respond ONLY with JSON, no markdown: {\"say\":\"what you say aloud\", \"ko\":\"short Korean translation\", \"target\":\"the short English sentence Mimi should repeat\"}"
+].join(' ');
+
+async function aiTurn(childText){
+  const key = getKey();
+  if(!key) return;
+  talk.awaiting = true;
+  setBubble('Hmm... let me think, sweetie!', '공주님이 생각하고 있어요...');
+  setStage('speaking', '공주님이 생각하고 있어요');
+  aiHistory.push({ role:'user', content: childText });
+  if(aiHistory.length > 16) aiHistory = aiHistory.slice(-16);
+  try{
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method:'POST',
+      headers:{ 'Authorization':'Bearer ' + key, 'Content-Type':'application/json' },
+      body: JSON.stringify({
+        model:'gpt-4o-mini',
+        temperature:0.8,
+        max_tokens:220,
+        response_format:{ type:'json_object' },
+        messages:[ { role:'system', content:SYS_PROMPT }, ...aiHistory ]
+      })
+    });
+    if(!res.ok) throw new Error('http ' + res.status);
+    const data = await res.json();
+    const raw = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '{}';
+    let obj = {};
+    try{ obj = JSON.parse(raw); }catch(e){ obj = { say: raw.slice(0, 140) }; }
+    const say = (obj.say || 'Ooh, nice!').toString().slice(0, 220);
+    const ko = (obj.ko || '').toString().slice(0, 160);
+    const target = (obj.target || '').toString().slice(0, 90) || 'I like it!';
+    aiHistory.push({ role:'assistant', content: JSON.stringify({ say, target }) });
+    setBubble(say + ' Can you say: ' + target, ko ? ko + ' / 따라 말해봐: ' + target : '따라 말해봐: ' + target, target);
+    rememberSpeech(say + ' Can you say: ' + target, ko);
+    talk.mode = 'repeat'; talk.target = target; talk.awaiting = false;
+    setMicLabel('따라 말하기');
+    $('micCaption').innerHTML = '공주님을 <b>따라 말하고</b> ⭐를 받아요';
+    renderChips([{ w:'다 했어요', ko:'따라 말했어요', s:target, e:'⭐' }, { w:'다시 듣기', ko:'한 번 더', s:target, e:'🔁' }]);
+    setStage('speaking', '공주님이 대답해요');
+    await speak(say + ' ' + target, {rate:0.86});
+    if(S.koHint && ko) setTimeout(()=> Voice.sayKo(ko), 150);
+    setStage('idle', '미미 차례예요!');
+    recordSentence(target);
+  }catch(e){
+    talk.awaiting = false;
+    toast('AI 대화가 잠깐 쉬어요. 무료 연습 모드로 할게요!');
+    const chip = matchChip(childText);
+    if(chip) respondTo(chip.s, chip.w, chip.ko);
+    else respondTo('I like ' + (firstEnglishWord(childText) || 'it') + '!', firstEnglishWord(childText), '');
+  }
+}
+
+/* =====================================================================
+   ABC MODE
+   ===================================================================== */
+const LETTERS = [
+  { L:'A', w:'apple',    ko:'사과',     e:'🍎' }, { L:'B', w:'bunny',    ko:'토끼',     e:'🐰' },
+  { L:'C', w:'cat',      ko:'고양이',   e:'🐱' }, { L:'D', w:'dog',      ko:'강아지',   e:'🐶' },
+  { L:'E', w:'elephant', ko:'코끼리',   e:'🐘' }, { L:'F', w:'flower',   ko:'꽃',       e:'🌸' },
+  { L:'G', w:'grapes',   ko:'포도',     e:'🍇' }, { L:'H', w:'heart',    ko:'하트',     e:'💗' },
+  { L:'I', w:'ice cream',ko:'아이스크림',e:'🍦' }, { L:'J', w:'juice',    ko:'주스',     e:'🧃' },
+  { L:'K', w:'kite',     ko:'연',       e:'🪁' }, { L:'L', w:'lion',     ko:'사자',     e:'🦁' },
+  { L:'M', w:'moon',     ko:'달',       e:'🌙' }, { L:'N', w:'nest',     ko:'둥지',     e:'🪺' },
+  { L:'O', w:'orange',   ko:'오렌지',   e:'🍊' }, { L:'P', w:'princess', ko:'공주',     e:'👸' },
+  { L:'Q', w:'queen',    ko:'여왕',     e:'👑' }, { L:'R', w:'rainbow',  ko:'무지개',   e:'🌈' },
+  { L:'S', w:'star',     ko:'별',       e:'⭐' }, { L:'T', w:'tiger',    ko:'호랑이',   e:'🐯' },
+  { L:'U', w:'umbrella', ko:'우산',     e:'☂️' }, { L:'V', w:'violin',   ko:'바이올린', e:'🎻' },
+  { L:'W', w:'water',    ko:'물',       e:'💧' }, { L:'X', w:'xylophone',ko:'실로폰',   e:'🎶' },
+  { L:'Y', w:'yellow',   ko:'노랑',     e:'💛' }, { L:'Z', w:'zebra',    ko:'얼룩말',   e:'🦓' }
+];
+const CONFUSABLE = {
+  A:['a','e','o','u'], B:['D','P','R','b','d'], C:['G','O','Q','c','e'], D:['B','O','Q','d','b'],
+  E:['F','L','T','e','a'], F:['E','P','T','f','t'], G:['C','Q','O','g','q'], H:['N','M','A','h','n'],
+  I:['J','L','T','i','l'], J:['I','L','G','j','i'], K:['X','R','H','k','x'], L:['I','J','T','l','i'],
+  M:['N','W','H','m','n'], N:['M','H','Z','n','h'], O:['Q','C','G','o','c'], P:['B','R','F','p','q'],
+  Q:['O','G','C','q','p'], R:['P','B','K','r','n'], S:['Z','C','s','z'], T:['F','I','L','t','f'],
+  U:['V','O','Y','u','v'], V:['U','W','Y','v','u'], W:['M','V','U','w','v'], X:['K','Y','Z','x','y'],
+  Y:['V','U','X','y','v'], Z:['S','N','X','z','s']
+};
+let abc = { current:null, direction:'upper', options:[], solved:false };
+
+function abcDone(){ return Object.keys(S.abc).filter(k => S.abc[k]).length; }
+function updateAbcProgress(){
+  const n = abcDone();
+  $('abcCount').textContent = n;
+}
+function buildJewelBox(){
+  const box = $('letters');
+  box.innerHTML = '';
+  LETTERS.forEach(item => {
+    const b = document.createElement('button');
+    b.className = 'letter' + (S.abc[item.L] ? ' done' : '');
+    b.setAttribute('aria-label', item.L + ' ' + item.w);
+    b.innerHTML = '<span class="up">' + item.L + '</span><span class="lo">' + item.L.toLowerCase() + '</span>';
+    b.addEventListener('click', ()=>{
+      b.classList.add('done');
+      speak(item.L + '! ' + item.L + ' is for ' + item.w + '!');
+      toast(item.L + ' is for ' + item.w + ' ' + item.e);
+    });
+    box.appendChild(b);
+  });
+}
+function newQuestion(){
+  abc.solved = false;
+  $('wordcard').classList.remove('show');
+  const fresh = LETTERS.filter(x => !S.abc[x.L]);
+  const pool = fresh.length ? fresh : LETTERS;
+  const item = pick(pool);
+  abc.current = item;
+  abc.direction = Math.random() < 0.5 ? 'upper' : 'lower';
+  const shown = abc.direction === 'upper' ? item.L : item.L.toLowerCase();
+  $('jewelGlyph').textContent = shown;
+  $('jewel').classList.remove('pop'); void $('jewel').offsetWidth; $('jewel').classList.add('pop');
+  $('questLabel').innerHTML = abc.direction === 'upper'
+    ? '이 <b>대문자</b>의 짝꿍 <b>소문자</b>를 찾아줘!'
+    : '이 <b>소문자</b>의 짝꿍 <b>대문자</b>를 찾아줘!';
+  const opts = [item];
+  const conf = shuffle((CONFUSABLE[item.L] || []).map(x => LETTERS.find(l => l.L === x[0].toUpperCase())).filter(Boolean));
+  for(const c of conf){ if(opts.length >= 4) break; if(!opts.some(o => o.L === c.L)) opts.push(c); }
+  const rest = shuffle(LETTERS.filter(x => !opts.some(o => o.L === x.L)));
+  while(opts.length < 4 && rest.length) opts.push(rest.pop());
+  abc.options = shuffle(opts);
+  const grid = $('choices'); grid.innerHTML = '';
+  abc.options.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'choice';
+    b.textContent = abc.direction === 'upper' ? o.L.toLowerCase() : o.L;
+    b.dataset.letter = o.L;
+    b.addEventListener('click', ()=> chooseAbc(o, b));
+    grid.appendChild(b);
+  });
+  setStage('idle', '공주님이 기다리고 있어요');
+}
+function chooseAbc(o, btn){
+  if(abc.solved) return;
+  const item = abc.current;
+  if(o.L === item.L){
+    abc.solved = true;
+    btn.classList.add('correct');
+    [...$('choices').children].forEach(b => { if(b !== btn) b.disabled = true; });
+    S.abc[item.L] = true;
+    addStar(1);
+    recordWord(item.w + ' (' + item.L + ')');
+    save(true);
+    updateAbcProgress(); buildJewelBox();
+    confettiSmall();
+    $('wcEmoji').textContent = item.e;
+    $('wcWord').textContent = item.L + ' is for ' + item.w + '!';
+    $('wcKo').textContent = item.L + '! ' + item.L + ' 이즈 포어 ' + item.w;
+    $('wordcard').classList.add('show');
+    const sentence = item.L + '! ' + item.L + ' is for ' + item.w + '!';
+    setBubble(sentence, item.L + '! ' + item.L + ' 이즈 포어 ' + item.w + ' (' + item.ko + ')', '');
+    rememberSpeech(sentence, '');
+    setStage('speaking', '정답이에요! 정말 잘했어요');
+    speak(sentence, {rate:0.82});
+    // small local voices for letter name
+    if(S.koHint) setTimeout(()=> Voice.sayKo('정답! ' + item.ko), 1500);
+    recordSentence(sentence);
+    setTimeout(()=> setStage('idle', '공주님이 기다리고 있어요'), 2600);
+  } else {
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    setTimeout(()=> btn.classList.remove('wrong'), 500);
+    const hint = abc.direction === 'upper'
+      ? item.L.toLowerCase() + '를 찾아야 해!'
+      : item.L + '를 찾아야 해!';
+    setBubble('Oops! Try again, sweetie!', '괜찮아! 다시 찾아보자. ' + hint, '');
+    speak('Oops! Try again!');
+  }
+}
+function confettiSmall(){
+  const box = $('confetti'); box.innerHTML = '';
+  box.classList.add('show');
+  const colors = ['#ff9ac8','#ffc94d','#b9a4ff','#7fe0cf'];
+  for(let i=0;i<26;i++){
+    const s = document.createElement('i');
+    s.style.left = (Math.random()*100) + 'vw';
+    s.style.background = colors[i % colors.length];
+    s.style.animationDuration = (1.4 + Math.random()*1.2) + 's';
+    box.appendChild(s);
+  }
+  setTimeout(()=>{ box.classList.remove('show'); box.innerHTML = ''; }, 2800);
+}
+function speakAbcCurrent(){
+  const item = abc.current;
+  if(!item) return;
+  const s = item.L + '! ' + item.L.toLowerCase() + '. ' + item.L + ' is for ' + item.w + '!';
+  setBubble(s, item.L + ' 대문자와 ' + item.L.toLowerCase() + ' 소문자, ' + item.ko, '');
+  speak(s, {rate:0.8});
+  if(S.koHint) setTimeout(()=> Voice.sayKo(item.L + '! ' + item.ko), 1600);
+}
+
+/* =====================================================================
+   VIEW SWITCHING
+   ===================================================================== */
+function setView(v){
+  currentView = v;
+  $('viewTalk').classList.toggle('on', v === 'talk');
+  $('viewAbc').classList.toggle('on', v === 'abc');
+  $('tabTalk').classList.toggle('on', v === 'talk');
+  $('tabAbc').classList.toggle('on', v === 'abc');
+  $('tabTalk').setAttribute('aria-selected', v === 'talk');
+  $('tabAbc').setAttribute('aria-selected', v === 'abc');
+  window.scrollTo({ top:0, behavior:'smooth' });
+  if(v === 'talk'){ startTalk(); startTicker(); }
+  if(v === 'abc'){ updateAbcProgress(); buildJewelBox(); if(!abc.current) newQuestion(); }
+}
+
+/* =====================================================================
+   PARENT MODAL
+   ===================================================================== */
+let gateA = 0, gateB = 0;
+function openGate(){
+  gateA = 3 + Math.floor(Math.random()*6);
+  gateB = 3 + Math.floor(Math.random()*6);
+  $('gateQ').textContent = gateA + ' × ' + gateB + ' = ?';
+  $('gateInput').value = '';
+  $('gateErr').textContent = '';
+  $('gate').style.display = 'block';
+  $('parentBody').style.display = 'none';
+  $('modal').classList.add('show');
+  setTimeout(()=> $('gateInput').focus(), 120);
+}
+function tryGate(){
+  const v = parseInt($('gateInput').value, 10);
+  if(v === gateA * gateB){
+    $('gate').style.display = 'none';
+    $('parentBody').style.display = 'block';
+    renderReport();
+    renderAiPane();
+  } else {
+    $('gateErr').textContent = '다시 계산해 볼까요?';
+    $('gateInput').value = '';
+  }
+}
+function closeModal(){ $('modal').classList.remove('show'); Voice.stop(); }
+function renderReport(){
+  const mins = Math.floor(S.elapsed/60);
+  $('rMinutes').textContent = mins + '분';
+  $('rStars').textContent = S.stars;
+  $('rAbc').textContent = abcDone() + '/26';
+  $('rAbcPct').textContent = Math.round(abcDone()/26*100) + '%';
+  const ml = $('rLetters'); ml.innerHTML = '';
+  LETTERS.forEach(x => {
+    const i = document.createElement('i');
+    i.textContent = x.L;
+    if(S.abc[x.L]) i.classList.add('done');
+    ml.appendChild(i);
+  });
+  const wl = $('rWords');
+  if(S.words.length){
+    wl.innerHTML = S.words.slice(-24).map(w => '<span class="tag">' + esc(w) + '</span>').join('');
+  } else wl.innerHTML = '<span class="empty">아직 없어요</span>';
+  $('rWordCount').textContent = S.words.length + '개';
+  const sl = $('rSents');
+  if(S.sentences.length){
+    sl.innerHTML = S.sentences.slice(-10).map(s => '<span class="tag sent">' + esc(s) + '</span>').join('');
+  } else sl.innerHTML = '<span class="empty">아직 없어요</span>';
+  $('rSentCount').textContent = S.sentences.length + '문장';
+  // week chart
+  const week = $('rWeek'); week.innerHTML = '';
+  const days = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    let stars = (S.history[key] && S.history[key].stars) || 0;
+    if(key === TODAY) stars = S.stars;
+    days.push({ key, stars, label:['일','월','화','수','목','금','토'][d.getDay()] });
+  }
+  const max = Math.max(8, ...days.map(d=>d.stars));
+  days.forEach(d => {
+    const col = document.createElement('div'); col.className = 'col';
+    const bar = document.createElement('div'); bar.className = 'barv';
+    bar.style.height = Math.max(3, Math.round(d.stars/max*46)) + 'px';
+    bar.style.opacity = d.stars ? 1 : .35;
+    const lab = document.createElement('div'); lab.className = 'd'; lab.textContent = d.label;
+    col.appendChild(bar); col.appendChild(lab);
+    week.appendChild(col);
+  });
+}
+function renderAiPane(){
+  const on = aiOn();
+  $('aiSwitch').classList.toggle('on', on);
+  $('aiStateText').textContent = on ? '켜져 있어요 · 공주님이 자유롭게 대답해요' : '꺼져 있어요 · 무료 연습 모드로 놀아요';
+  $('aiModeBadge').textContent = on ? '진짜 AI 대화 모드' : '무료 연습 모드';
+  const k = getKey();
+  $('apiKey').value = k ? k.replace(/.(?=.{4})/g, '•') : '';
+  $('apiKey').dataset.masked = k ? '1' : '';
+}
+function commitKey(){
+  const el = $('apiKey');
+  let v = el.value.trim();
+  if(el.dataset.masked === '1' && v.indexOf('•') !== -1){ return getKey(); }
+  if(!v) return '';
+  if(!/^sk-/.test(v)){ toast('sk-로 시작하는 키를 넣어주세요'); return null; }
+  try{ localStorage.setItem(KEY_API, v); }catch(e){}
+  return v;
+}
+
+/* =====================================================================
+   INIT / BINDINGS
+   ===================================================================== */
+function buildSky(){
+  const sky = $('sky');
+  const icons = ['✨','☁️','💗','⭐','🫧','🌸','☁️','✨'];
+  for(let i=0;i<10;i++){
+    const s = document.createElement('span');
+    s.textContent = icons[i % icons.length];
+    s.style.left = (Math.random()*98) + 'vw';
+    s.style.bottom = '-10vh';
+    s.style.fontSize = (18 + Math.random()*22) + 'px';
+    s.style.animationDuration = (24 + Math.random()*26) + 's';
+    s.style.animationDelay = (-Math.random()*30) + 's';
+    sky.appendChild(s);
+  }
+}
+function init(){
+  buildSky();
+  Voice.init();
+  updateTimerUI();
+  startTicker();
+  setView('talk');
+
+  $('tabTalk').addEventListener('click', ()=>{ if(currentView!=='talk') setView('talk'); });
+  $('tabAbc').addEventListener('click', ()=>{ if(currentView!=='abc') setView('abc'); });
+
+  $('micBtn').addEventListener('click', onMic);
+  $('replayBtn').addEventListener('click', ()=>{
+    speak(lastSpoken.en, {rate:0.86});
+    if(S.koHint && lastSpoken.ko) setTimeout(()=> Voice.sayKo(lastSpoken.ko), 200);
+  });
+  $('doneSpeakBtn').addEventListener('click', ()=>{
+    if(talk.mode === 'repeat') repeatSuccess();
+    else { toast('공주님 말을 먼저 따라 해볼까요?'); }
+  });
+  $('nextBtn').addEventListener('click', ()=>{
+    Voice.stop();
+    askNext(false);
+  });
+  $('koToggle').addEventListener('click', ()=>{
+    S.koHint = !S.koHint; save();
+    $('koToggle').classList.toggle('on', S.koHint);
+    $('koToggle').setAttribute('aria-pressed', S.koHint);
+    $('bubbleKo').classList.toggle('show', S.koHint && !!$('bubbleKo').textContent);
+    $('koSwitch').classList.toggle('on', S.koHint);
+    if(talk.turn) renderChips(talk.mode === 'repeat' ? [{ w:'다 했어요', ko:'따라 말했어요', s:talk.target, e:'⭐' }, { w:'다시 듣기', ko:'한 번 더', s:talk.target, e:'🔁' }] : talk.turn.chips);
+    toast(S.koHint ? '한글 힌트를 켰어요' : '한글 힌트를 껐어요');
+  });
+
+  // ABC
+  $('abcAgainBtn').addEventListener('click', ()=> newQuestion());
+  $('abcSayBtn').addEventListener('click', speakAbcCurrent);
+  $('wcSay').addEventListener('click', ()=>{ const it = abc.current; if(it) speak(it.L + '! ' + it.L + ' is for ' + it.w + '!', {rate:0.8}); });
+
+  // celebration
+  $('celebrateClose').addEventListener('click', ()=> $('celebrateOverlay').classList.remove('show'));
+  $('celebrateOverlay').addEventListener('click', e => { if(e.target === $('celebrateOverlay')) $('celebrateOverlay').classList.remove('show'); });
+
+  // parent
+  $('gearBtn').addEventListener('click', openGate);
+  $('modalClose').addEventListener('click', closeModal);
+  $('modal').addEventListener('click', e => { if(e.target === $('modal')) closeModal(); });
+  $('gateBtn').addEventListener('click', tryGate);
+  $('gateInput').addEventListener('keydown', e => { if(e.key === 'Enter') tryGate(); });
+  document.querySelectorAll('.tabs button').forEach(b => {
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on'));
+      document.querySelectorAll('.pane').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      $('pane-' + b.dataset.pane).classList.add('on');
+      if(b.dataset.pane === 'report') renderReport();
+      if(b.dataset.pane === 'ai') renderAiPane();
+    });
+  });
+  $('saveKeyBtn').addEventListener('click', ()=>{
+    const k = commitKey();
+    if(k === null) return;
+    if(!k){ toast('키를 먼저 넣어주세요'); return; }
+    S.aiEnabled = true; save(true);
+    renderAiPane(); toast('AI 대화를 켰어요! 이제 공주님이 자유롭게 대답해요');
+  });
+  $('clearKeyBtn').addEventListener('click', ()=>{
+    try{ localStorage.removeItem(KEY_API); }catch(e){}
+    S.aiEnabled = false; save(true);
+    $('apiKey').value = ''; $('apiKey').dataset.masked = '';
+    renderAiPane(); toast('키를 지웠어요. 무료 연습 모드로 놀아요');
+  });
+  $('aiSwitch').addEventListener('click', ()=>{
+    if(!getKey()){ toast('먼저 OpenAI API 키를 저장해 주세요'); return; }
+    S.aiEnabled = !S.aiEnabled; save(true); renderAiPane();
+    toast(S.aiEnabled ? '진짜 AI 대화를 켰어요' : '무료 연습 모드로 돌아왔어요');
+  });
+  $('koSwitch').addEventListener('click', ()=>{
+    S.koHint = !S.koHint; save(true);
+    $('koSwitch').classList.toggle('on', S.koHint);
+    $('koToggle').classList.toggle('on', S.koHint);
+    $('bubbleKo').classList.toggle('show', S.koHint && !!$('bubbleKo').textContent);
+  });
+  document.querySelectorAll('[data-rate]').forEach(b => {
+    b.addEventListener('click', ()=>{
+      S.rate = parseFloat(b.dataset.rate); save(true);
+      document.querySelectorAll('[data-rate]').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      speak('Hello! Let us talk together!', {rate:S.rate, forceLocal:true});
+    });
+  });
+  $('resetTodayBtn').addEventListener('click', ()=>{
+    if(!confirm('오늘 수다 기록(시간·별·단어·문장)을 지울까요?')) return;
+    S.elapsed = 0; S.stars = 0; S.words = []; S.sentences = []; S.celebrated = false;
+    save(true); updateTimerUI(); renderReport(); toast('오늘 기록을 지웠어요');
+  });
+  $('resetAbcBtn').addEventListener('click', ()=>{
+    if(!confirm('알파벳 보석 26개 진도를 모두 지울까요?')) return;
+    S.abc = {}; save(true); updateAbcProgress(); buildJewelBox(); renderReport(); toast('알파벳 진도를 지웠어요');
+  });
+  $('resetAllBtn').addEventListener('click', ()=>{
+    if(!confirm('모든 기록을 지울까요? (진도·별·단어 모두)')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    S = defaultState(); save(true);
+    updateTimerUI(); updateAbcProgress(); buildJewelBox(); newQuestion(); renderReport(); renderAiPane(); toast('모두 지웠어요');
+  });
+
+  // initial visual states
+  $('koToggle').classList.toggle('on', S.koHint);
+  $('koSwitch').classList.toggle('on', S.koHint);
+  document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('on', Math.abs(parseFloat(b.dataset.rate) - S.rate) < 0.01));
+  $('princessImg').addEventListener('error', ()=>{
+    // graceful fallback: hide broken image, keep bubble usable
+    $('princessImg').style.display = 'none';
+    const holder = document.querySelector('.princess-holder');
+    holder.innerHTML = '<div style="font-size:120px;line-height:1;filter:drop-shadow(0 12px 18px rgba(150,100,170,.25))">👸🐰</div>';
+  });
+  // resume audio on first interaction (iOS)
+  const unlock = ()=>{ if('speechSynthesis' in window){ try{ window.speechSynthesis.resume(); }catch(e){} } document.removeEventListener('touchstart', unlock); document.removeEventListener('click', unlock); };
+  document.addEventListener('touchstart', unlock, { passive:true });
+  document.addEventListener('click', unlock);
+
+  if(S.elapsed >= MIN_PER_DAY*60 && !S.celebrated){ /* handled by ticker */ }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+/* expose a tiny bit for debugging/QA (harmless) */
+window.__PE = { get state(){ return S; }, setView, newQuestion, abcDone, LETTERS, THEMES };
+})();
+</script>
+</body>
+</html>
