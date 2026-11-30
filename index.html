@@ -14,7 +14,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Baloo+2:wght@600;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Baloo+2:wght@600;800&display=swap"></noscript>
 <style>
   :root{
     --pink:#ffa8cd; --pink-deep:#f973b0; --pink-soft:#ffe3f0;
@@ -1795,7 +1796,8 @@ function init(){
   if(S.elapsed >= MIN_PER_DAY*60 && !S.celebrated){ /* handled by ticker */ }
 }
 
-document.addEventListener('DOMContentLoaded', init);
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
 
 /* expose a tiny bit for debugging/QA (harmless) */
 window.__PE = { get state(){ return S; }, setView, newQuestion, abcDone, LETTERS, THEMES };
