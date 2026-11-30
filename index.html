@@ -1150,7 +1150,7 @@ function respondTo(target, saidWord, saidKo){
   (async ()=>{
     await speak(en, {rate: 0.86});
     if(S.koHint) setTimeout(()=> Voice.sayKo(ko), 120);
-    setStage('idle', '미미 차례예요! 따라 말해봐요');
+    if(talk.mode === 'repeat') setStage('idle', '미미 차례예요! 따라 말해봐요');
   })();
   if(saidWord) recordSentence(target);
 }
@@ -1776,6 +1776,7 @@ function init(){
   // initial visual states
   $('koToggle').classList.toggle('on', S.koHint);
   $('koSwitch').classList.toggle('on', S.koHint);
+  if(!SRClass && !aiOn()) $('micCaption').innerHTML = '이 기기에서는 <b>단어 카드</b>를 눌러 말해요 👇';
   document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('on', Math.abs(parseFloat(b.dataset.rate) - S.rate) < 0.01));
   $('princessImg').addEventListener('error', ()=>{
     // graceful fallback: hide broken image, keep bubble usable
