@@ -1363,8 +1363,8 @@ function handleHeard(text, alts){
   for(const c of candidates){ chip = matchChip(c); if(chip) break; }
   if(chip){ respondTo(chip.s, chip.w, chip.ko); }
   else {
+    const sentence = buildNaturalRecast(talk.turn, text);
     const w = firstEnglishWord(text) || text;
-    const sentence = "I like " + w + "!";
     respondTo(sentence, w, '');
   }
 }
@@ -1372,10 +1372,66 @@ function firstEnglishWord(text){
   const m = String(text).match(/[A-Za-z][A-Za-z'\-]*/);
   return m ? m[0] : '';
 }
+function extractNumberWord(text){
+  const t = String(text).toLowerCase();
+  const map = { '1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','20':'twenty' };
+  const dm = t.match(/\b(\d+)\b/);
+  if(dm && map[dm[1]]) return map[dm[1]];
+  if(dm) return dm[1];
+  const words = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+  for(const w of words){ if(new RegExp('\\b' + w + '\\b').test(t)) return w; }
+  return '';
+}
+function buildNaturalRecast(turn, text){
+  const q = (turn && turn.q || '').toLowerCase();
+  const t = String(text).trim();
+  const tl = t.toLowerCase();
+  const w = firstEnglishWord(t);
+  const num = extractNumberWord(t);
+
+  if(q.includes('how many fingers')){
+    return 'I have ' + (num || 'ten') + ' fingers!';
+  }
+  if(q.startsWith('how many')){
+    return num ? ('I have ' + num + '!') : (turn.chips && turn.chips[0] ? turn.chips[0].s : 'Look, I can count!');
+  }
+  if(q.includes('what color is your dress')){
+    return w ? ('My dress is ' + w.toLowerCase() + '!') : 'My dress is pretty!';
+  }
+  if(q.includes('favorite color') || q.includes('something blue')){
+    return w ? ('My favorite color is ' + w.toLowerCase() + '!') : 'I love colors!';
+  }
+  if(q.includes('weather')){
+    return w ? ('It is ' + w.toLowerCase() + ' today!') : 'It is a nice day!';
+  }
+  if(q.includes('how are you')){
+    return w ? ('I am ' + w.toLowerCase() + '!') : 'I am happy!';
+  }
+  if(q.includes('who do you love')){
+    if(/(mom|mommy|엄마)/.test(tl) && /(dad|daddy|아빠)/.test(tl)) return 'I love my mommy and daddy!';
+    return w ? ('I love my ' + w.toLowerCase() + '!') : 'I love my family!';
+  }
+  if(q.includes('what does a cat say')){
+    return w ? ('The cat says ' + w.toLowerCase() + '!') : 'The cat says meow!';
+  }
+  if(/^(yes|yeah|yep|yup|ok|okay)\b/.test(tl)){
+    return (turn && turn.chips && turn.chips[0]) ? turn.chips[0].s : 'Yes, I do!';
+  }
+  if(/^(no|nope|nah)\b/.test(tl)){
+    return 'No, thank you!';
+  }
+  if(q.includes('what is your favorite') || q.includes('do you like') || q.includes('do you want')){
+    return w ? ('I like ' + w.toLowerCase() + '!') : 'I like it!';
+  }
+  return (turn && turn.chips && turn.chips[0]) ? turn.chips[0].s : ('That is ' + (w || 'great') + '!');
+}
 function matchChip(text){
   const t = String(text).toLowerCase();
   const turn = talk.turn;
   if(!turn || !turn.chips) return null;
+  if((turn.q || '').toLowerCase().includes('who do you love') && /(mom|mommy|엄마)/.test(t) && /(dad|daddy|아빠)/.test(t)){
+    return { w:'Mommy & Daddy', ko:'엄마 아빠', s:'I love my mommy and daddy!' };
+  }
   // exact word first
   for(const c of turn.chips){
     const w = c.w.toLowerCase().replace(/[!?.,]/g,'');
@@ -1385,11 +1441,22 @@ function matchChip(text){
   for(const c of turn.chips){
     if(c.ko && text.indexOf(c.ko) !== -1) return c;
   }
-  // loose keyword
-  const keys = { 'pink':['pink','분홍'], 'bunny':['bunny','rabbit','토끼','hop'], 'happy':['happy','행복'], 'mommy':['mommy','mom','엄마'] };
+  // number & loose keyword match
+  const keys = {
+    'five':['5','five','다섯'],
+    'ten':['10','ten','열'],
+    'two hands':['2','two','두 손','두손'],
+    'pink':['pink','분홍'],
+    'bunny':['bunny','rabbit','토끼','hop'],
+    'happy':['happy','행복'],
+    'mommy':['mommy','mom','엄마'],
+    'daddy':['daddy','dad','아빠'],
+    'grandma':['grandma','grandmother','할머니'],
+    'yes':['yes','yeah','yep','응','네']
+  };
   for(const k in keys){
-    if(keys[k].some(x => t.indexOf(x) !== -1)){
-      const c = turn.chips.find(c => c.w.toLowerCase().indexOf(k.split(' ')[0]) !== -1);
+    if(keys[k].some(x => new RegExp('(^|\\s)' + x + '(\\s|$|[a-z])').test(t) || t.indexOf(x) !== -1)){
+      const c = turn.chips.find(c => c.w.toLowerCase().indexOf(k) !== -1);
       if(c) return c;
     }
   }
