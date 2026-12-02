@@ -1,7 +1,7 @@
 {
-  "name": "미미 공주 영어 놀이터",
-  "short_name": "미미 영어놀이",
-  "description": "Princess Lumi's English playroom — 15-minute English talk and ABC play for Mimi",
+  "name": "미미 공주 ABC 놀이",
+  "short_name": "미미 ABC놀이",
+  "description": "Princess Lumi's ABC playroom — uppercase/lowercase matching, letter sounds and a 26-jewel collection for Mimi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
